@@ -1,5 +1,30 @@
 # Changelog
 
+## v3.0 — Four formats, 48/50p, correct-aspect live view, playback & HDMI
+
+**Install: copy `AutoRun.txt` + `FPX.BIN` from one folder in `cards/`.** Resolution → the card's own entry (FHD slot, renamed).
+
+### Added
+- Recording formats **1:1 2K** (`2096 × 2096`), **4:3 2.8K** (`2800 × 2100`) and **6:5 2.5K** (`2528 × 2106`) next to Open Gate 3.2K (`3152 × 2110`).
+- **48p / 50p** on 1:1, 4:3 and 6:5 (sensor mode 204 tops out at ~57 fps; see the data-rate table in the README).
+- **Correct-aspect display:** live view, in-camera playback and HDMI during recording show the real aspect (pillarbox where needed). Method based on Jose Hurtado's Desqueeze for the SIGMA fp, used with permission.
+- Resolution labels per card (`OG3.2K`, `1:1 2K`, `4:3 2.8K`, `6:5 2.5K`).
+- Rasta colour theme in Record Settings.
+
+### Changed
+- New loader: `AutoRun.txt` starts a small loader that reads `FPX.BIN` and applies the patch table. **Ready in ~15 s** (v2.1: ~45 s).
+- The single v2.1 `AutoRun.txt` and the v1 `generate_autorun.py` are replaced by the cards in `cards/` (older files remain in the git history).
+
+### Fixed
+- In-camera playback no longer squeezed into a 16:9 box.
+- HDMI during recording no longer 16:9.
+
+### Known limitations
+- Without compression, 12-bit 48/50p is ~340–450 MB/s, above the recorder's ~300 MB/s: the camera stops such takes after a few seconds. 1:1 2K at 10-bit 50p (~282 MB/s) fits.
+- Do not use 23.98p or 59.94p and above.
+- Frame guide lines are not rescaled to the narrower (pillarbox) picture.
+- In UHD (stock slot) the LCD framing was not re-checked for v3.0; the UHD file itself is stock.
+
 ## v2.1 — "OG3.2K" in the Resolution menu, UHD playback fixed
 
 **Camera setting: Resolution → OG3.2K** (the FHD slot, renamed). Recording is the same as v2.0.
