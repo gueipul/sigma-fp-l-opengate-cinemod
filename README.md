@@ -161,6 +161,11 @@ If this is useful to you, or you want to support ongoing work:
 
 👉 **Support via Ko-fi:** <a href="https://ko-fi.com/gueipul">ko-fi.com/gueipul</a>
 
+**In development for the SIGMA fp L:**
+* 🎬 **In-camera anamorphic desqueeze (1.5x)** — desqueezed preview on LCD & HDMI (standby, recording, playback)
+* 🗜️ **12-bit lossless CinemaDNG** — smaller files and longer 48/50p takes
+* 🌀 **Gyro data for Gyroflow** — `.gcsv` written beside every take for post stabilization
+
 ---
 
 ## 📄 License
