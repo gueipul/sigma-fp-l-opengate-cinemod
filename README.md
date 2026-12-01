@@ -21,7 +21,7 @@
   <table>
     <tr>
       <td align="center">🌐 <b>Website</b><br /><a href="https://gueipul.com">gueipul.com</a></td>
-      <td align="center">📥 <b>Download</b><br /><a href="https://github.com/gueipul/sigma-fpl-og3.2k/tree/main/cards">cards/</a></td>
+      <td align="center">📥 <b>Download</b><br /><a href="https://github.com/gueipul/sigma-fp-l-opengate-cinemod/tree/main/cards">cards/</a></td>
       <td align="center">🗂️ <b>Files</b><br /><code>AutoRun.txt</code> + <code>FPX.BIN</code></td>
       <td align="center">☕ <b>Support</b><br /><a href="https://ko-fi.com/gueipul">ko-fi.com/gueipul</a></td>
     </tr>
@@ -48,7 +48,7 @@
 * ✅ **Resolution menu labels** per card: `OG3.2K`, `1:1 2K`, `4:3 2.8K`, `6:5 2.5K`.
 * 🎨 **Rasta menu theme** (Record Settings colours).
 
-Older versions (v1, v2.0, v2.1) remain in the repository history ([v2.1 commit](https://github.com/gueipul/sigma-fpl-og3.2k/tree/ed60b1f)).
+Older versions (v1, v2.0, v2.1) remain in the repository history ([v2.1 commit](https://github.com/gueipul/sigma-fp-l-opengate-cinemod/tree/ed60b1f)).
 
 ---
 
