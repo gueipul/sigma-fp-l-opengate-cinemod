@@ -146,7 +146,7 @@ Method: values were read from the running camera (RAM dumps written with the fir
 
 ## 🙏 Credits, Tools, & References
 
-Research and hardware testing by **Gueipul** (cinematographer).
+Research and hardware testing by **Gueipul**.
 
 * **bei ([ijigen](https://github.com/ijigen))**, creator of **[fpSup](https://github.com/ijigen/fpSup)** — the SIGMA fp Enhancement Project. The `AutoRun` method, the open gate canvas layout, the playback profile findings and the menu-resource approach used here all build on bei's research for the SIGMA fp.
 * **Jose Antonio Hurtado ([jahurtado](https://github.com/jahurtado) · El Cacharrista, [elcacharrista.com](https://elcacharrista.com))** — the correct-aspect display is an own implementation for the fp L, **based on the method of Jose's Desqueeze** for the SIGMA fp. Used with his permission.
