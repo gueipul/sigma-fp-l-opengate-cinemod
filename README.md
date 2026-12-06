@@ -11,12 +11,17 @@
     <img src="https://img.shields.io/badge/SIGMA%20fp%20L-firmware%203.02-ffd700?style=flat-square" alt="SIGMA fp L firmware 3.02" />
     <img src="https://img.shields.io/badge/file-FPX.BIN-18b838?style=flat-square" alt="file FPX.BIN" />
     <img src="https://img.shields.io/badge/license-GPL--3.0-lightgrey?style=flat-square" alt="license GPL-3.0" />
+    <img src="https://img.shields.io/badge/NEW-Wong%20Kar--wai%20Style%20Step--Print-8a2be2?style=flat-square" alt="NEW: Wong Kar-wai Style Step-Print" />
   </p>
 
   <p>
-    <b>Open Gate 3:2</b> &nbsp;·&nbsp; <b>1:1</b> &nbsp;·&nbsp; <b>4:3</b> &nbsp;·&nbsp; <b>6:5</b> &nbsp;·&nbsp; <b>16:9 3K</b> &nbsp;·&nbsp; <b>21:9 3K</b> &nbsp;·&nbsp; <b>48 / 50p</b> &nbsp;·&nbsp; <b>12 / 10-bit lossless</b> &nbsp;·&nbsp; <b>WKW step-print</b><br />
+    <b>Open Gate 3:2</b> &nbsp;·&nbsp; <b>1:1</b> &nbsp;·&nbsp; <b>4:3</b> &nbsp;·&nbsp; <b>6:5</b> &nbsp;·&nbsp; <b>16:9 3K</b> &nbsp;·&nbsp; <b>21:9 3K</b> &nbsp;·&nbsp; <b>48 / 50p</b> &nbsp;·&nbsp; <b>12 / 10-bit lossless</b> &nbsp;·&nbsp; <b>Wong Kar-wai Style Step-Print</b><br />
     Correct-aspect live view, in-camera playback &amp; HDMI &nbsp;·&nbsp; Ready in ~15 s
   </p>
+
+  <h3>🎞️ NEW: <a href="#-wong-kar-wai-style-step-print">Wong Kar-wai Style Step-Print</a></h3>
+  <p>Shoot <b>8 fps</b> and <b>6 fps</b> straight from the sensor, full-frame Open Gate, lossless —<br />
+  smeared, stuttering step-printed motion <b>in camera</b>, no plugin needed.</p>
 
   <table>
     <tr>
@@ -48,7 +53,7 @@ This project brings open gate and a few cinema extras to the **SIGMA fp L**. bei
 * ⚡ A small loader started from `AutoRun.txt` that reads one `FPX.BIN`, so the card is ready in about 15 seconds.
 * 🎞️ The recording formats: Open Gate 3.2K 3:2, 1:1 2K, 4:3 2.8K, 6:5 2.5K, 16:9 3K and 21:9 3K, plus 48/50p.
 * 🖥️ A correct-aspect view for live view, playback and HDMI, following Jose Hurtado's Desqueeze method.
-* 🎞️ A Wong Kar-wai style step-print card: 8 and 6 fps straight from the sensor, with the shutter angle following along.
+* 🎞️ A **Wong Kar-wai Style Step-Print** card: 8 and 6 fps straight from the sensor, with the shutter angle following along.
 * 🎚️ Shutter-angle fix, menu labels and a rasta colour theme.
 * 📦 bei's fpLossless brought over to the fp L and connected to every format, with `10 bit LL` added.
 
@@ -61,7 +66,7 @@ Big thanks to **bei** and **Jose**: without their work on the SIGMA fp, none of 
 * ✅ **Lossless CinemaDNG:** **12 bit LL** and **10 bit LL** in the Bit Depth menu. Bit-exact lossless (LJ92) compression, roughly **35–50 % smaller** than uncompressed (depends on the scene): 12-bit 24/25p fits on an SD card (tested with 6:5), and 48/50p takes run much longer on an SSD (see *Data Rates*).
 * ✅ **Format display in CINE only:** the correct-aspect display hook is active in CINE mode only. With card 01 (Open Gate 3:2) the STILL mode live view is stock again; for cards 02–06 see the note under *Which Card?*.
 * ✅ **Two new wide formats: 16:9 3K** (`3152 × 1772`) and **21:9 3K** (`3152 × 1350`), full sensor width, 24 – 50p, with letterbox bars on the LCD and HDMI (standby, REC and playback).
-* ✅ **Wong Kar-wai style step-print** (card 07, by Gueipul): Open Gate 3.2K at **8 fps** and **6 fps** straight from the sensor, with long shutter for smeared, stuttering motion. The Frame Rate menu shows **WKW8** and **WKW6** (see *Step-Print Card*).
+* ✅ **Wong Kar-wai Style Step-Print** (card 07, by Gueipul): Open Gate 3.2K at **8 fps** and **6 fps** straight from the sensor, with long shutter for smeared, stuttering motion. The Frame Rate menu shows **WKW8** and **WKW6** (see *Wong Kar-wai Style Step-Print*).
 * ✅ Lossless clips play back in camera and open in DaVinci Resolve like normal CinemaDNG.
 * Lossless is a modified port of **fpLossless** by **bei** (fpSup), released with bei's permission. Because of that, v4.0 is licensed under **GPL-3.0** and the full source is in [`source/`](source/).
 
@@ -98,9 +103,11 @@ Each folder in [`cards/`](cards/) is one complete card. Copy **both files** from
 
 ---
 
-## 🎞️ Step-Print Card (Wong Kar-wai style)
+## 🎞️ Wong Kar-wai Style Step-Print
 
-Card **07** records Open Gate 3.2K at very low frame rates straight from the sensor, for the smeared, stuttering motion of step-printed films. Made by **Gueipul**.
+Card **07** records full-frame Open Gate 3.2K at **8 fps** or **6 fps** straight from the sensor, with a long shutter: the smeared, stuttering motion of step-printed films like *Chungking Express* and *Fallen Angels*, right in the camera. Lossless, 12 or 10 bit. Made by **Gueipul**.
+
+<sub>A tribute to the step-printed look. Not affiliated with or endorsed by Wong Kar-wai or his films' rights holders.</sub>
 
 * **Resolution:** `OG3.2K WongKarWai`.
 * **Frame Rate:** `24p` is normal 24 fps, **`WKW8`** records **8 fps**, **`WKW6`** records **6 fps**.
@@ -165,7 +172,7 @@ Lossless rates depend on the scene (detail, noise, ISO). Measured on the fp L:
 2. **Mode Switch:** **CINE**.
 3. **Resolution:** pick the card's own format (the second entry: **OG3.2K**, **1:1 2K**, **4:3 2.8K**, **6:5 2.5K**, **16:9 3K** or **21:9 3K**). It is the camera's FHD slot, renamed. **UHD** records stock UHD.
 4. **Crop Zoom:** **OFF (`x1.00`)**.
-5. **Frame Rate:** **24p**, **25p** or **29.97p**; **48p / 50p** on cards 02–06. Card 07: **24p**, **WKW8** or **WKW6** (see *Step-Print Card*).
+5. **Frame Rate:** **24p**, **25p** or **29.97p**; **48p / 50p** on cards 02–06. Card 07: **24p**, **WKW8** or **WKW6** (see *Wong Kar-wai Style Step-Print*).
    * ⚠️ Do **not** use `23.98p`, `59.94p` or higher (wrong sensor timing / beyond the sensor's ~57 fps limit in these modes).
 6. **Bit Depth:** **`12 bit LL`** (best quality, 24–30p) or **`10 bit LL`** (48/50p). `8 bit` is stock uncompressed. Uncompressed 10/12-bit is not in the menu while the card is installed (use the v3.0 cards from the [v3.0 release](https://github.com/gueipul/sigma-fp-l-opengate-cinemod/releases/tag/v3.0) for that).
 7. **External monitor (HDMI):** no special settings needed — the camera already sends the picture in the correct aspect. Keep the monitor's own aspect / desqueeze **off (normal)**.
