@@ -28,7 +28,8 @@
   </table>
 
   <p>
-    🙏 Built on the SIGMA fp research of <b>bei</b> (<a href="https://github.com/ijigen/fpSup">fpSup</a>)
+    🐯 Developed for the SIGMA fp L by <b>Gueipul</b>.<br />
+    🙏 With thanks to <b>bei</b> (<a href="https://github.com/ijigen/fpSup">fpSup</a>, SIGMA fp research and fpLossless)
     and the Desqueeze method of <b>Jose Hurtado</b> (<a href="https://elcacharrista.com">El Cacharrista</a>) — see <a href="#-credits-tools--references">Credits</a>.
   </p>
 
@@ -36,6 +37,19 @@
   Memory addresses differ on other firmware versions and on the standard SIGMA fp.</sub>
 
 </div>
+
+---
+
+## 🐯 What Gueipul Built for the fp L
+
+bei's fpSup is for the **SIGMA fp** (firmware 5.02). Nothing from it runs on the **fp L** as is: every address, sensor mode and display path had to be found again on fp L firmware 3.02. This project is that work:
+
+* 🔍 **fp L 3.02 reverse engineering:** memory addresses, sensor mode 204, recording and playback profiles, display layers, found with RAM dumps and tests on the camera.
+* ⚡ **Loader + `FPX.BIN`:** a small loader started from `AutoRun.txt` applies one patch file, so the camera is ready in ~15 s (v2.1: ~700 `mem set` lines, ~45 s).
+* 🎞️ **All recording formats:** Open Gate 3.2K 3:2, 1:1 2K, 4:3 2.8K, 6:5 2.5K, 16:9 3K, 21:9 3K (sensor windows, rasters, resizer), plus **48/50p** timing.
+* 🖥️ **Correct-aspect display:** own implementation for the fp L (based on Jose Hurtado's Desqueeze method) for live view, in-camera playback and HDMI, with standby letterbox for 16:9 / 21:9 and a CINE-only gate.
+* 🎚️ **Shutter-angle fix**, **Resolution menu labels** and the **rasta menu theme**.
+* 📦 **Lossless on the fp L:** port of bei's fpLossless to fp L 3.02, integrated with the loader and every format, `10 bit LL` added next to `12 bit LL`, tested on the camera.
 
 ---
 
