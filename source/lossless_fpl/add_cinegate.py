@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
 """Make the display hook (dsqz_fpl.S, desqueeze 1.5x or normal-lens 1.0x) act ONLY in CINE mode.
 

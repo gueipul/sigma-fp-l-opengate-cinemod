@@ -1,4 +1,4 @@
-@ SPDX-License-Identifier: GPL-3.0-or-later
+@ SPDX-License-Identifier: MIT
 @ Copyright (C) 2026 Gueipul
 @ Wrapper timing for the format cards on sensor mode 204, extended with 48p and 50p.
 @ Entered from 0xC072FEA4 with r3 = descriptor +0x30 (fps float), r1 = descriptor+0x5C; writes the mode-204

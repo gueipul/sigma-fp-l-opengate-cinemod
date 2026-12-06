@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
 """Build Bei's fpLossless (card.S launcher + C, Loader-v2 style, run in place) for the SIGMA fp L 3.02.
 

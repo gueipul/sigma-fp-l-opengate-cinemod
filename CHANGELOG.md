@@ -13,7 +13,7 @@
 - Full source in `source/` (rebuilds the seven cards byte for byte).
 
 ### Changed
-- **License: GPL-3.0** (was MIT), because `FPX.BIN` now contains a modified port of bei's fpLossless (fpSup, GPL-3.0), used with bei's permission. See `NOTICE`.
+- **License:** Gueipul's own work stays **MIT** (free to use, keep the name). The cards (`FPX.BIN`) are **GPL-3.0**, because they now contain a modified port of bei's fpLossless (fpSup, GPL-3.0), used with bei's permission. See `NOTICE`.
 - The correct-aspect display hook is active in CINE mode only (STILL live view is stock with card 01).
 - Uncompressed 10/12-bit is no longer in the Bit Depth menu while a v4.0 card is installed (`8 bit` stays uncompressed). The uncompressed v3.0 cards remain in the v3.0 release (zip) and in commit `2a87c0a`.
 

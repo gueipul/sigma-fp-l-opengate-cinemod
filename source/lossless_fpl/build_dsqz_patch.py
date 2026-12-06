@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
 """Desqueeze live view (fp L 3.02): emit mem-set lines for dsqz_fpl.S at BASE plus the 9 hook BLs.
 

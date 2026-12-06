@@ -1,4 +1,4 @@
-@ SPDX-License-Identifier: GPL-3.0-or-later
+@ SPDX-License-Identifier: MIT
 @ Copyright (C) 2026 Gueipul
 @ fp L 3.02 loader, Bei-style: run once from the borrowed `echo` slot (0xC0BD2544).
 @ Reads BIN_PATH (VBIN) into a 64 KiB allocator buffer and calls its first section (stage2) with r0 = buffer.

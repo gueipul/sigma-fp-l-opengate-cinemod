@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
 """Rewrite fp 5.02 firmware addresses in src/lossless to fp L 3.02 using ADDR_MAP_fp502_to_fpL302.json.
 Refuses to finish if any 0xC0..-0xC3.. firmware-looking address is left unmapped (except an allowlist)."""

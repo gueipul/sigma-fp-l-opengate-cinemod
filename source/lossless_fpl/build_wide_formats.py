@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
 """Wide formats on the OG path (sensor mode 204 3x3, preview == RAW, ratio 1025, window 3184x2124):
 full width kept (raster 3168 / crop 3152), only the HEIGHT cut -> 16:9 3K and 21:9 3K.

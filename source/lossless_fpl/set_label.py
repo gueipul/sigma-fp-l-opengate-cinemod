@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
 """Rewrite the Resolution popup CSV (B2_5_3.cvm, 0xC0F9E52C, 89 B) so slot 2 reads TEXT (<= 22 chars):
 IMAGE column dropped, NO column zero-padded to keep 89 bytes (tested card 144).

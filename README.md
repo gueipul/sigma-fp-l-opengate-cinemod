@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/version-v4.0-e62222?style=flat-square" alt="version v4.0" />
     <img src="https://img.shields.io/badge/SIGMA%20fp%20L-firmware%203.02-ffd700?style=flat-square" alt="SIGMA fp L firmware 3.02" />
     <img src="https://img.shields.io/badge/file-FPX.BIN-18b838?style=flat-square" alt="file FPX.BIN" />
-    <img src="https://img.shields.io/badge/license-GPL--3.0-lightgrey?style=flat-square" alt="license GPL-3.0" />
+    <img src="https://img.shields.io/badge/license-MIT%20%2B%20GPL--3.0-lightgrey?style=flat-square" alt="license MIT + GPL-3.0" />
     <img src="https://img.shields.io/badge/NEW-Wong%20Kar--wai%20Style%20Step--Print-8a2be2?style=flat-square" alt="NEW: Wong Kar-wai Style Step-Print" />
   </p>
 
@@ -70,7 +70,7 @@ Big thanks to **bei** and **Jose**: without their work on the SIGMA fp, none of 
 * ✅ **Format display in CINE only:** the correct-aspect display hook is active in CINE mode only. With card 01 (Open Gate 3:2) the STILL mode live view is stock again; for cards 02–06 see the note under *Which Card?*.
 * ✅ **Two new wide formats: 16:9 3K** (`3152 × 1772`) and **21:9 3K** (`3152 × 1350`), full sensor width, 24 – 50p, with letterbox bars on the LCD and HDMI (standby, REC and playback).
 * ✅ Lossless clips play back in camera and open in DaVinci Resolve like normal CinemaDNG.
-* Lossless is a modified port of **fpLossless** by **bei** (fpSup), released with bei's permission. Because of that, v4.0 is licensed under **GPL-3.0** and the full source is in [`source/`](source/).
+* Lossless is a modified port of **fpLossless** by **bei** (fpSup), released with bei's permission. Because of that, the cards (`FPX.BIN`) are **GPL-3.0** and the full source is in [`source/`](source/). Gueipul's own code stays free to use under **MIT**.
 
 The uncompressed (non-lossless) v3.0 cards stay available: download **`TIPSYTIGER_FPL_CineMod_v3.0.zip`** from the [v3.0 release](https://github.com/gueipul/sigma-fp-l-opengate-cinemod/releases/tag/v3.0), or browse them in the [last v3 commit](https://github.com/gueipul/sigma-fp-l-opengate-cinemod/tree/2a87c0a/cards) (with the shutter-angle fix).
 
@@ -212,9 +212,9 @@ Method: values were read from the running camera (RAM dumps written with the fir
 
 ## 🧩 Source Code & Building
 
-The complete source of v4.0 is in [`source/`](source/): the SD loader, the format patches (sensor windows, 48/50p, correct-aspect display, menu labels), the shutter-angle fix, and the fp L port of bei's fpLossless. Anyone can study, change and share it under the **GPL-3.0**. If you share a modified version, share its source too and keep the credits.
+The complete source of v4.0 is in [`source/`](source/): the SD loader, the format patches (sensor windows, 48/50p, correct-aspect display, menu labels), the shutter-angle fix, and the fp L port of bei's fpLossless. **Use it freely:** Gueipul's own code is **MIT**, so you can use, change and share it, also commercially, as long as you keep Gueipul's name in the copyright notice. Only the lossless part from bei is **GPL-3.0**: if you share the cards or a modified `FPX.BIN`, share the source too.
 
-To build the six cards yourself you need Python 3.10+, clang with the ARM target and your own copy of the SIGMA fp L firmware 3.02 code image (not included). `source/build_release.sh` then rebuilds `cards/` byte for byte. See [`source/README.md`](source/README.md).
+To build the seven cards yourself you need Python 3.10+, clang with the ARM target and your own copy of the SIGMA fp L firmware 3.02 code image (not included). `source/build_release.sh` then rebuilds `cards/` byte for byte. See [`source/README.md`](source/README.md).
 
 ---
 
@@ -243,10 +243,9 @@ If this is useful to you, or you want to support ongoing work:
 
 ## 📄 License
 
-* **GPL-3.0-or-later** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)) for the cards, tools and scripts, because `FPX.BIN` contains a modified version of bei's fpLossless (fpSup, GPL-3.0). The complete source is in [`source/`](source/).
-* **Supplemental terms for Gueipul's work (GPL-3.0 §7, see [`NOTICE`](NOTICE)):** if you share this work or a modified version, keep the credit **"Based on TIPSYTIGER FPL CineMod by Gueipul"** with a link to this repository in your documentation, and give a modified version a name clearly different from "TIPSYTIGER" (it must not present itself as the original).
+* **Gueipul's own work — MIT** ([`LICENSE-MIT`](LICENSE-MIT)): the loader, format / display / 48-50p / shutter-angle / step-print patches, menu labels, build tools and documentation. Free to use, change and share, also commercially; just keep the copyright notice with Gueipul's name. A credit like *"Based on TIPSYTIGER FPL CineMod by Gueipul"* is appreciated.
+* **The cards (`FPX.BIN`) and bei's fpLossless — GPL-3.0-or-later** ([`LICENSE`](LICENSE)): `FPX.BIN` contains a modified version of bei's fpLossless (fpSup, GPL-3.0), so the cards as a whole are GPL-3.0. If you share the cards or a modified `FPX.BIN`, share its source too; everything is in [`source/`](source/). Details in [`NOTICE`](NOTICE).
 * fpSup's supplemental terms (GPL-3.0 §7) apply to that part: modified versions must use a name clearly different from "fpSup", and "fpSup" may not be used to promote them.
-* Research notes and documentation are licensed under **CC BY-NC-SA 4.0**.
 * v3.0 and older releases (no fpSup code) remain under the MIT License.
 * **SIGMA:** this project is not affiliated with, endorsed by or supported by SIGMA Corporation. "SIGMA", "SIGMA fp" and "fp L" are SIGMA's trademarks, used only to name the camera. SIGMA's firmware is **not** included or licensed here; the GPL-3.0 covers only this project's (and fpSup's) own work. To build from source you need firmware 3.02 you obtained yourself (do not redistribute it). Details in [`NOTICE`](NOTICE).
-* **No warranty:** use at your own risk. The authors accept no liability for damage to cameras, cards or recordings (GPL-3.0 §15–16). Using unofficial modifications may affect your warranty or support from SIGMA.
+* **No warranty:** use at your own risk. The authors accept no liability for damage to cameras, cards or recordings (MIT and GPL-3.0 warranty disclaimers). Using unofficial modifications may affect your warranty or support from SIGMA.

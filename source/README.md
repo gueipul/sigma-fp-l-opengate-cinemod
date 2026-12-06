@@ -1,9 +1,10 @@
 # Source code — TIPSYTIGER FPL CineMod v4.0
 
 This folder is the complete corresponding source for the seven cards in [`../cards/`](../cards/)
-(`AutoRun.txt` + `FPX.BIN`). It is distributed under the **GNU General Public License v3.0**
-([`../LICENSE`](../LICENSE)), because `FPX.BIN` contains a modified version of
-**fpLossless** from bei's **[fpSup](https://github.com/ijigen/fpSup)** (GPL-3.0).
+(`AutoRun.txt` + `FPX.BIN`). Gueipul's own files are **MIT** ([`../LICENSE-MIT`](../LICENSE-MIT)).
+The cards are distributed under the **GNU General Public License v3.0** ([`../LICENSE`](../LICENSE)),
+because `FPX.BIN` contains a modified version of **fpLossless** from bei's
+**[fpSup](https://github.com/ijigen/fpSup)** (GPL-3.0); this folder is their complete source.
 
 ## Layout
 
@@ -68,11 +69,10 @@ The gyro (Gyroflow) port is **not** part of this release.
 
 ## License of this folder
 
-Everything here is **GPL-3.0-or-later** (see [`../LICENSE`](../LICENSE) and [`../NOTICE`](../NOTICE)).
-Gueipul's own files carry an `SPDX-License-Identifier` header. bei's files in `lossless_fpl/src/` and
+Gueipul's own files carry `SPDX-License-Identifier: MIT`: use them freely, just keep the copyright notice
+with Gueipul's name. bei's files in `lossless_fpl/src/` and
 `fpSup_ref/` keep bei's copyright and fpSup's supplemental terms (GPL-3.0 §7, see `fpSup_ref/NOTICE`):
 a modified version must use a name clearly different from "fpSup", and "fpSup" may not be used to promote it.
-Gueipul's own work also carries supplemental terms (GPL-3.0 §7, see `../NOTICE`): keep the credit
-"Based on TIPSYTIGER FPL CineMod by Gueipul" with a link to the repository, and give a modified version
-a name clearly different from "TIPSYTIGER".
+The cards built from this folder (`FPX.BIN`, which links bei's GPL code) are GPL-3.0-or-later:
+if you share them or a modified `FPX.BIN`, share this source too.
 The SIGMA firmware image is not part of this source and must not be added to it or redistributed.

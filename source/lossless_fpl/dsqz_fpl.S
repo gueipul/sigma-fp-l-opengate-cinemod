@@ -1,4 +1,4 @@
-@ SPDX-License-Identifier: GPL-3.0-or-later
+@ SPDX-License-Identifier: MIT
 @ Copyright (C) 2026 Gueipul
 @ Correct-aspect / desqueeze display for the SIGMA fp L 3.02 (own implementation; based on the method of
 @ Jose Antonio Hurtado's Desqueeze for the SIGMA fp, used with permission -- hook sites mapped by signature).

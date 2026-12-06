@@ -1,32 +1,28 @@
 TIPSYTIGER FPL CineMod
 Copyright (C) 2026 Gueipul
 
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later
-version. See LICENSE for the full text.
+
+== Gueipul's own work: free to use, keep the name (MIT) ==
+
+Everything Gueipul wrote (the loader, the format, display, 48/50p, shutter-angle
+and step-print patches, the menu labels, the build tools and the documentation)
+is licensed under the MIT License (LICENSE-MIT). Use it, change it, share it,
+also commercially; just keep the copyright notice with Gueipul's name.
+A credit like "Based on TIPSYTIGER FPL CineMod by Gueipul" with a link to
+https://github.com/gueipul/sigma-fp-l-opengate-cinemod is appreciated.
+
+
+== The cards (FPX.BIN) and the lossless part: GPL-3.0 ==
+
+FPX.BIN also contains bei's fpLossless, which is GPL-3.0. Because of that, the
+cards as a whole (AutoRun.txt + FPX.BIN) and the fpLossless code are distributed
+under the GNU General Public License v3.0 or later (LICENSE). If you share the
+cards or a modified FPX.BIN, share its source too (it is all in source/).
+This comes from bei's license, not from an extra condition by Gueipul.
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-
-
-== Supplemental terms (GPL-3.0 section 7) ==
-
-As permitted by section 7 of the GNU General Public License version 3, the
-following supplemental terms apply to the material authored by Gueipul (the
-TIPSYTIGER FPL CineMod cards, loader, format and display patches, tools and
-documentation; not to bei's fpLossless code, which keeps fpSup's own terms):
-
-  (b) Anyone who conveys this work or a modified version of it must keep the
-      author attribution "Based on TIPSYTIGER FPL CineMod by Gueipul" in its
-      documentation (for example its README or release notes), together with a
-      link to https://github.com/gueipul/sigma-fp-l-opengate-cinemod.
-
-  (c) A modified version must carry a name that is clearly different from
-      "TIPSYTIGER" and "TIPSYTIGER FPL CineMod", must not present itself as the
-      original project, and must be marked as changed from the original.
 
 
 == Third-party work ==
@@ -53,7 +49,7 @@ Corporation. "SIGMA", "SIGMA fp" and "fp L" are trademarks or trade names of
 SIGMA Corporation, used here only to say which camera this works with.
 
 SIGMA's camera firmware is not included, not distributed and not licensed by
-this project. The GPL-3.0 applies only to the work of this project's authors
+this project. The MIT and GPL-3.0 licenses apply only to the work of this project's authors
 (and fpSup's), not to SIGMA's firmware. To rebuild from source you need a copy
 of firmware 3.02 that you obtained yourself (see source/README.md); do not
 redistribute it.

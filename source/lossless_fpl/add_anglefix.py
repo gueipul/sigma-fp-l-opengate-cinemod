@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
 """Shutter-ANGLE fix for every mode-204 format card (OG / 1:1 / 4:3 / 6:5, normal or desqueeze, lossless or not).
 
