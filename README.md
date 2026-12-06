@@ -19,7 +19,7 @@
     Correct-aspect live view, in-camera playback &amp; HDMI &nbsp;·&nbsp; Ready in ~15 s
   </p>
 
-  <h3>🎞️ NEW: <a href="#-wong-kar-wai-style-step-print">Wong Kar-wai Style Step-Print</a></h3>
+  <h3>🎞️ NEW: <a href="#wkw-step-print">Wong Kar-wai Style Step-Print</a></h3>
   <p>Shoot <b>8 fps</b> and <b>6 fps</b> straight from the sensor, full-frame Open Gate, lossless —<br />
   smeared, stuttering step-printed motion <b>in camera</b>, no plugin needed.</p>
 
@@ -102,6 +102,8 @@ Each folder in [`cards/`](cards/) is one complete card. Copy **both files** from
 > **📷 Photos with cards 02–06:** in STILL mode these cards still read the narrower video area of the sensor, so the **live view is squeezed and its left and right edges are cut off** (JPG and DNG alike). **The photo itself is full and correct** (full sensor, chosen aspect), as playback shows. For stills, use card **01 (Open Gate 3:2)**, or **power off, remove the SD card and restart** for stock behaviour. Removing the card while the camera is on changes nothing: the mod stays in RAM until power-off.
 
 ---
+
+<a name="wkw-step-print"></a>
 
 ## 🎞️ Wong Kar-wai Style Step-Print
 
