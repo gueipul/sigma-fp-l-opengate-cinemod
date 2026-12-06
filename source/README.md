@@ -70,4 +70,7 @@ Everything here is **GPL-3.0-or-later** (see [`../LICENSE`](../LICENSE) and [`..
 Gueipul's own files carry an `SPDX-License-Identifier` header. bei's files in `lossless_fpl/src/` and
 `fpSup_ref/` keep bei's copyright and fpSup's supplemental terms (GPL-3.0 §7, see `fpSup_ref/NOTICE`):
 a modified version must use a name clearly different from "fpSup", and "fpSup" may not be used to promote it.
+Gueipul's own work also carries supplemental terms (GPL-3.0 §7, see `../NOTICE`): keep the credit
+"Based on TIPSYTIGER FPL CineMod by Gueipul" with a link to the repository, and give a modified version
+a name clearly different from "TIPSYTIGER".
 The SIGMA firmware image is not part of this source and must not be added to it or redistributed.

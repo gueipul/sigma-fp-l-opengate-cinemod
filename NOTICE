@@ -11,6 +11,24 @@ WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 
+
+== Supplemental terms (GPL-3.0 section 7) ==
+
+As permitted by section 7 of the GNU General Public License version 3, the
+following supplemental terms apply to the material authored by Gueipul (the
+TIPSYTIGER FPL CineMod cards, loader, format and display patches, tools and
+documentation; not to bei's fpLossless code, which keeps fpSup's own terms):
+
+  (b) Anyone who conveys this work or a modified version of it must keep the
+      author attribution "Based on TIPSYTIGER FPL CineMod by Gueipul" in its
+      documentation (for example its README or release notes), together with a
+      link to https://github.com/gueipul/sigma-fp-l-opengate-cinemod.
+
+  (c) A modified version must carry a name that is clearly different from
+      "TIPSYTIGER" and "TIPSYTIGER FPL CineMod", must not present itself as the
+      original project, and must be marked as changed from the original.
+
+
 == Third-party work ==
 
 FPX.BIN contains a modified version of fpLossless from fpSup,

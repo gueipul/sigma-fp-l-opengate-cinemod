@@ -217,6 +217,7 @@ If this is useful to you, or you want to support ongoing work:
 ## 📄 License
 
 * **GPL-3.0-or-later** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)) for the cards, tools and scripts, because `FPX.BIN` contains a modified version of bei's fpLossless (fpSup, GPL-3.0). The complete source is in [`source/`](source/).
+* **Supplemental terms for Gueipul's work (GPL-3.0 §7, see [`NOTICE`](NOTICE)):** if you share this work or a modified version, keep the credit **"Based on TIPSYTIGER FPL CineMod by Gueipul"** with a link to this repository in your documentation, and give a modified version a name clearly different from "TIPSYTIGER" (it must not present itself as the original).
 * fpSup's supplemental terms (GPL-3.0 §7) apply to that part: modified versions must use a name clearly different from "fpSup", and "fpSup" may not be used to promote them.
 * Research notes and documentation are licensed under **CC BY-NC-SA 4.0**.
 * v3.0 and older releases (no fpSup code) remain under the MIT License.
