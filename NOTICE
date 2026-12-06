@@ -1,0 +1,60 @@
+TIPSYTIGER FPL CineMod
+Copyright (C) 2026 Gueipul
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSE for the full text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+
+== Third-party work ==
+
+FPX.BIN contains a modified version of fpLossless from fpSup,
+Copyright (C) 2026 bei (ijigen), https://github.com/ijigen/fpSup, GPL-3.0.
+Used and released with the author's permission. The modified sources and the
+list of modifications are in source/ (see source/README.md).
+
+fpSup's supplemental terms (GPL-3.0 section 7) apply to that part and are kept
+here as required: a modified version must carry a name clearly different from
+"fpSup" and must not present itself as the original project, and "fpSup" may
+not be used to endorse or promote a modified version. See
+source/fpSup_ref/NOTICE.
+
+The correct-aspect display is based on the Desqueeze method of Jose Antonio
+Hurtado (El Cacharrista, https://elcacharrista.com), used with permission.
+
+
+== SIGMA Corporation ==
+
+This project is not affiliated with, endorsed by, or supported by SIGMA
+Corporation. "SIGMA", "SIGMA fp" and "fp L" are trademarks or trade names of
+SIGMA Corporation, used here only to say which camera this works with.
+
+SIGMA's camera firmware is not included, not distributed and not licensed by
+this project. The GPL-3.0 applies only to the work of this project's authors
+(and fpSup's), not to SIGMA's firmware. To rebuild from source you need a copy
+of firmware 3.02 that you obtained yourself (see source/README.md); do not
+redistribute it.
+
+FPX.BIN and AutoRun.txt contain no copy of the SIGMA firmware. They contain
+memory addresses, values and a small number of original instruction words that
+are moved next to hook sites so the camera keeps working; these are included
+only as far as needed for interoperability. Memory addresses and values are
+factual observations.
+
+Nothing is written to the camera's flash memory: all changes live in RAM and are
+gone after power-off.
+
+
+== Disclaimer ==
+
+Use at your own risk. This is unofficial, experimental software. It may cause
+failed or corrupted recordings, data loss, changed settings or an unresponsive
+camera, and using it may affect your warranty or support from SIGMA. To the
+extent permitted by law, the authors and contributors accept no liability for
+any damage to cameras, cards, recordings or other property (see GPL-3.0
+sections 15 and 16).

@@ -1,5 +1,30 @@
 # Changelog
 
+## v4.0 — Lossless CinemaDNG (12 bit LL / 10 bit LL)
+
+**Install: copy `AutoRun.txt` + `FPX.BIN` from one folder in `cards/`.** Bit Depth → `12 bit LL` or `10 bit LL`.
+
+### Added
+- **Lossless CinemaDNG:** `12 bit LL` and `10 bit LL` in the Bit Depth menu, on all formats. Bit-exact LJ92 compression with the camera's own engine; files are roughly 35–50 % smaller (scene dependent). Plays back in camera and opens in DaVinci Resolve.
+- **New formats 16:9 3K** (`3152 × 1772`) and **21:9 3K** (`3152 × 1350`): full sensor width, height cut, 24 – 50p, letterbox bars on LCD and HDMI (cards 05 and 06).
+- 12-bit 24/25p on an SD card (tested with 6:5 2.5K).
+- Longer 48/50p takes on an SSD: 10 bit LL in every format; 12 bit LL on 1:1 2K.
+- Full source in `source/` (rebuilds the six cards byte for byte).
+
+### Changed
+- **License: GPL-3.0** (was MIT), because `FPX.BIN` now contains a modified port of bei's fpLossless (fpSup, GPL-3.0), used with bei's permission. See `NOTICE`.
+- The correct-aspect display hook is active in CINE mode only (STILL live view is stock with card 01).
+- Uncompressed 10/12-bit is no longer in the Bit Depth menu while a v4.0 card is installed (`8 bit` stays uncompressed). The uncompressed v3.0 cards remain in the v3.0 release (zip) and in commit `2a87c0a`.
+
+### Known limitations
+- **Cards 02–06 (1:1, 4:3, 6:5, 16:9, 21:9): STILL mode live view is squeezed and cropped** (JPG and DNG), because the sensor still reads the narrower video area. Photos are full and correct. For stills use card 01, or power off, remove the card and restart.
+- At 48/50p not every frame is compressed: frames the engine cannot take in time are written uncompressed in between (no dropped frames). 1:1 2K 12 bit LL 50p: ~63 % compressed.
+- Tested on camera: 1:1 (24p, 50p 97 s), 4:3 (24p), Open Gate 3:2 and 6:5 (24/25p). 16:9 (24p, 50p 20 s) and 21:9 (24/25p, 50p 12.5 s).
+- 21:9: the frame-guide rescale (hook C) is left out because it drew thin white marks at the left of the picture.
+- 4:3 2.8K at 12 bit LL 48/50p exceeds the recorder (~265 MB/s) and stops after ~10–22 s; use 10 bit LL.
+- The first frame of a take is stored uncompressed.
+- Do not use 23.98p, 59.94p or higher.
+
 ## v3.0 — Four formats, 48/50p, correct-aspect live view, playback & HDMI
 
 **Install: copy `AutoRun.txt` + `FPX.BIN` from one folder in `cards/`.** Resolution → the card's own entry (FHD slot, renamed).

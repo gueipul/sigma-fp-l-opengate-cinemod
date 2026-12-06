@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SIGMA firmware image (never commit) and local build output
+source/fpl_302_unpacked_c0000000.bin
+*.bin.orig
+source/out/
