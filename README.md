@@ -160,7 +160,7 @@ Lossless rates depend on the scene (detail, noise, ISO). Measured on the fp L:
 4. **Menu labels:** the Resolution list (`B2_5_3.cvm`, an 89-byte CSV in the firmware's NBR resource container) is rewritten in place; dropping its unused `IMAGE` column leaves room for labels up to 22 characters.
 5. **Menu colours:** keyframe colours in the Record Settings UI resources are replaced (rasta theme).
 6. **Lossless:** `FPX.BIN` also carries a port of bei's **fpLossless** (fp 5.02 → fp L 3.02 addresses mapped by instruction signatures). During recording it takes each 10/12-bit frame, compresses it with the camera's own lossless JPEG (LJ92) engine and writes a standard compressed CinemaDNG. The Bit Depth labels `10 bit LL` / `12 bit LL` select it; `8 bit` stays uncompressed.
-7. **Shutter angle / CINE gate:** the fp L's nominal frame rate for the open-gate sensor mode is corrected per frame rate, and the display hook checks a CINE-mode flag so it only acts in CINE mode. (The sensor-area patches are not gated yet, hence the STILL live view note for cards 02–06.) On the 21:9 card the frame-guide rescale part of the hook is left out, because it drew thin white marks at the left of the picture.
+7. **Shutter angle / CINE gate:** the fp L's nominal frame rate for the open-gate sensor mode is corrected per frame rate, and the display hook checks a CINE-mode flag so it only acts in CINE mode. (The sensor-area patches are not gated yet, hence the STILL live view note for cards 02–06.)
 
 Method: values were read from the running camera (RAM dumps written with the firmware's own `mem save` command) and fp 5.02 findings were mapped to fp L 3.02 by masked instruction signatures, then verified on the camera.
 

@@ -20,7 +20,6 @@
 - **Cards 02–06 (1:1, 4:3, 6:5, 16:9, 21:9): STILL mode live view is squeezed and cropped** (JPG and DNG), because the sensor still reads the narrower video area. Photos are full and correct. For stills use card 01, or power off, remove the card and restart.
 - At 48/50p not every frame is compressed: frames the engine cannot take in time are written uncompressed in between (no dropped frames). 1:1 2K 12 bit LL 50p: ~63 % compressed.
 - Tested on camera: 1:1 (24p, 50p 97 s), 4:3 (24p), Open Gate 3:2 and 6:5 (24/25p). 16:9 (24p, 50p 20 s) and 21:9 (24/25p, 50p 12.5 s).
-- 21:9: the frame-guide rescale (hook C) is left out because it drew thin white marks at the left of the picture.
 - 4:3 2.8K at 12 bit LL 48/50p exceeds the recorder (~265 MB/s) and stops after ~10–22 s; use 10 bit LL.
 - The first frame of a take is stored uncompressed.
 - Do not use 23.98p, 59.94p or higher.
