@@ -14,7 +14,7 @@
   </p>
 
   <p>
-    <b>Open Gate 3:2</b> &nbsp;·&nbsp; <b>1:1</b> &nbsp;·&nbsp; <b>4:3</b> &nbsp;·&nbsp; <b>6:5</b> &nbsp;·&nbsp; <b>16:9 3K</b> &nbsp;·&nbsp; <b>21:9 3K</b> &nbsp;·&nbsp; <b>48 / 50p</b> &nbsp;·&nbsp; <b>12 / 10-bit lossless</b><br />
+    <b>Open Gate 3:2</b> &nbsp;·&nbsp; <b>1:1</b> &nbsp;·&nbsp; <b>4:3</b> &nbsp;·&nbsp; <b>6:5</b> &nbsp;·&nbsp; <b>16:9 3K</b> &nbsp;·&nbsp; <b>21:9 3K</b> &nbsp;·&nbsp; <b>48 / 50p</b> &nbsp;·&nbsp; <b>12 / 10-bit lossless</b> &nbsp;·&nbsp; <b>WKW step-print</b><br />
     Correct-aspect live view, in-camera playback &amp; HDMI &nbsp;·&nbsp; Ready in ~15 s
   </p>
 
@@ -48,6 +48,7 @@ This project brings open gate and a few cinema extras to the **SIGMA fp L**. bei
 * ⚡ A small loader started from `AutoRun.txt` that reads one `FPX.BIN`, so the card is ready in about 15 seconds.
 * 🎞️ The recording formats: Open Gate 3.2K 3:2, 1:1 2K, 4:3 2.8K, 6:5 2.5K, 16:9 3K and 21:9 3K, plus 48/50p.
 * 🖥️ A correct-aspect view for live view, playback and HDMI, following Jose Hurtado's Desqueeze method.
+* 🎞️ A Wong Kar-wai style step-print card: 8 and 6 fps straight from the sensor, with the shutter angle following along.
 * 🎚️ Shutter-angle fix, menu labels and a rasta colour theme.
 * 📦 bei's fpLossless brought over to the fp L and connected to every format, with `10 bit LL` added.
 
@@ -60,6 +61,7 @@ Big thanks to **bei** and **Jose**: without their work on the SIGMA fp, none of 
 * ✅ **Lossless CinemaDNG:** **12 bit LL** and **10 bit LL** in the Bit Depth menu. Bit-exact lossless (LJ92) compression, roughly **35–50 % smaller** than uncompressed (depends on the scene): 12-bit 24/25p fits on an SD card (tested with 6:5), and 48/50p takes run much longer on an SSD (see *Data Rates*).
 * ✅ **Format display in CINE only:** the correct-aspect display hook is active in CINE mode only. With card 01 (Open Gate 3:2) the STILL mode live view is stock again; for cards 02–06 see the note under *Which Card?*.
 * ✅ **Two new wide formats: 16:9 3K** (`3152 × 1772`) and **21:9 3K** (`3152 × 1350`), full sensor width, 24 – 50p, with letterbox bars on the LCD and HDMI (standby, REC and playback).
+* ✅ **Wong Kar-wai style step-print** (card 07, by Gueipul): Open Gate 3.2K at **8 fps** and **6 fps** straight from the sensor, with long shutter for smeared, stuttering motion. The Frame Rate menu shows **WKW8** and **WKW6** (see *Step-Print Card*).
 * ✅ Lossless clips play back in camera and open in DaVinci Resolve like normal CinemaDNG.
 * Lossless is a modified port of **fpLossless** by **bei** (fpSup), released with bei's permission. Because of that, v4.0 is licensed under **GPL-3.0** and the full source is in [`source/`](source/).
 
@@ -90,8 +92,20 @@ Each folder in [`cards/`](cards/) is one complete card. Copy **both files** from
 | `04_6x5_2.5K_48_50p` | 6:5 · `2528 × 2106` / `2544 × 2116` | 24 / 25 / 29.97 / 48 / 50 | ✅ 12 bit LL 25p | ⚠️ live view squeezed & cropped |
 | `05_16x9_3K_48_50p` | 16:9 · `3152 × 1772` / `3168 × 1782` | 24 / 25 / 29.97 / 48 / 50 | ✅ 24p + 50p (20 s take) | ⚠️ live view squeezed & cropped |
 | `06_21x9_3K_48_50p` | 21:9 · `3152 × 1350` / `3168 × 1360` | 24 / 25 / 29.97 / 48 / 50 | ✅ 24/25p + 50p (12.5 s take) | ⚠️ live view squeezed & cropped |
+| `07_OG3.2K_WKW_step_print` | Open Gate 3:2 · `3152 × 2110` / `3168 × 2120` | 24 / **WKW8** (8 fps) / **WKW6** (6 fps) | ✅ 12 bit LL, 8 and 6 fps, shutter angle 360° → 11° | ✅ normal live view |
 
 > **📷 Photos with cards 02–06:** in STILL mode these cards still read the narrower video area of the sensor, so the **live view is squeezed and its left and right edges are cut off** (JPG and DNG alike). **The photo itself is full and correct** (full sensor, chosen aspect), as playback shows. For stills, use card **01 (Open Gate 3:2)**, or **power off, remove the SD card and restart** for stock behaviour. Removing the card while the camera is on changes nothing: the mod stays in RAM until power-off.
+
+---
+
+## 🎞️ Step-Print Card (Wong Kar-wai style)
+
+Card **07** records Open Gate 3.2K at very low frame rates straight from the sensor, for the smeared, stuttering motion of step-printed films. Made by **Gueipul**.
+
+* **Resolution:** `OG3.2K WongKarWai`.
+* **Frame Rate:** `24p` is normal 24 fps, **`WKW8`** records **8 fps**, **`WKW6`** records **6 fps**.
+* **Shutter:** use **shutter angle** mode. The angle follows the real frame rate: 360° = 1/8 s at WKW8 and 1/6 s at WKW6, 180° = 1/16 and 1/12, 90° ≈ 1/32 and 1/24. Shutter speed mode does not go slower than about 1/30. Long shutters need ND in daylight.
+* **In DaVinci Resolve:** the DNG files still say 25 / 29.97 fps. Select the clips, **Clip Attributes → Video Frame Rate**: clips that read **25** → **8**, clips that read **29.97** → **6**. Put them on a **24p** timeline (each frame is held 3× at 8 fps and 4× at 6 fps); use retime **Nearest**.
 
 ---
 
@@ -151,7 +165,7 @@ Lossless rates depend on the scene (detail, noise, ISO). Measured on the fp L:
 2. **Mode Switch:** **CINE**.
 3. **Resolution:** pick the card's own format (the second entry: **OG3.2K**, **1:1 2K**, **4:3 2.8K**, **6:5 2.5K**, **16:9 3K** or **21:9 3K**). It is the camera's FHD slot, renamed. **UHD** records stock UHD.
 4. **Crop Zoom:** **OFF (`x1.00`)**.
-5. **Frame Rate:** **24p**, **25p** or **29.97p**; **48p / 50p** on cards 02–06.
+5. **Frame Rate:** **24p**, **25p** or **29.97p**; **48p / 50p** on cards 02–06. Card 07: **24p**, **WKW8** or **WKW6** (see *Step-Print Card*).
    * ⚠️ Do **not** use `23.98p`, `59.94p` or higher (wrong sensor timing / beyond the sensor's ~57 fps limit in these modes).
 6. **Bit Depth:** **`12 bit LL`** (best quality, 24–30p) or **`10 bit LL`** (48/50p). `8 bit` is stock uncompressed. Uncompressed 10/12-bit is not in the menu while the card is installed (use the v3.0 cards from the [v3.0 release](https://github.com/gueipul/sigma-fp-l-opengate-cinemod/releases/tag/v3.0) for that).
 7. **External monitor (HDMI):** no special settings needed — the camera already sends the picture in the correct aspect. Keep the monitor's own aspect / desqueeze **off (normal)**.
@@ -177,6 +191,7 @@ Lossless rates depend on the scene (detail, noise, ISO). Measured on the fp L:
 5. **Menu colours:** keyframe colours in the Record Settings UI resources are replaced (rasta theme).
 6. **Lossless:** `FPX.BIN` also carries **Gueipul's port of bei's fpLossless** to the fp L. bei wrote fpLossless for the SIGMA fp 5.02; Gueipul mapped it to fp L 3.02 (addresses found by instruction signatures and verified on the camera), integrated it with the TIPSYTIGER loader and the fp L format patches (Open Gate, 1:1, 4:3, 6:5, 16:9, 21:9, 48/50p), added `10 bit LL` next to `12 bit LL` in the Bit Depth menu, and tested it on the camera. During recording it takes each 10/12-bit frame, compresses it with the camera's own lossless JPEG (LJ92) engine and writes a standard compressed CinemaDNG. The Bit Depth labels `10 bit LL` / `12 bit LL` select it; `8 bit` stays uncompressed.
 7. **Shutter angle / CINE gate:** the fp L's nominal frame rate for the open-gate sensor mode is corrected per frame rate, and the display hook checks a CINE-mode flag so it only acts in CINE mode. (The sensor-area patches are not gated yet, hence the STILL live view note for cards 02–06.)
+8. **Step-print (card 07):** the Open Gate sensor timing for the 25p and 29.97p slots is replaced by 8 fps and 6 fps timings, and the mode's nominal frame rate is set to match, so the shutter angle converts to the right exposure time. The Frame Rate menu rows are renamed `WKW8` / `WKW6` in the six frame-rate menu lists.
 
 Method: values were read from the running camera (RAM dumps written with the firmware's own `mem save` command) and fp 5.02 findings were mapped to fp L 3.02 by masked instruction signatures, then verified on the camera.
 
@@ -210,7 +225,6 @@ If this is useful to you, or you want to support ongoing work:
 **In development for the SIGMA fp L:**
 * 🎬 **In-camera anamorphic desqueeze (1.5x)** — desqueezed preview on LCD & HDMI (standby, recording, playback)
 * 🌀 **Gyro data for Gyroflow** — `.gcsv` written beside every take for post stabilization
-* 🎞️ **Wong Kar-wai style step-printing** — very low frame rates with slow shutter for smeared, stuttering motion
 
 ---
 

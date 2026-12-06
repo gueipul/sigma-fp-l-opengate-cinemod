@@ -1,6 +1,6 @@
 # Source code — TIPSYTIGER FPL CineMod v4.0
 
-This folder is the complete corresponding source for the six cards in [`../cards/`](../cards/)
+This folder is the complete corresponding source for the seven cards in [`../cards/`](../cards/)
 (`AutoRun.txt` + `FPX.BIN`). It is distributed under the **GNU General Public License v3.0**
 ([`../LICENSE`](../LICENSE)), because `FPX.BIN` contains a modified version of
 **fpLossless** from bei's **[fpSup](https://github.com/ijigen/fpSup)** (GPL-3.0).
@@ -13,12 +13,13 @@ This folder is the complete corresponding source for the six cards in [`../cards
 | `lossless_fpl/src/uishare/` | bei's shared UI helpers used by fpLossless (unmodified) |
 | `lossless_fpl/loader_echo_fpl.S` | SD loader started from `AutoRun.txt`; reads `FPX.BIN` and applies it |
 | `lossless_fpl/build_lossless_fpl.py` | builds `FPX.BIN` (fpLossless blob + stage 2 + patch tables) and `AutoRun.txt` |
-| `lossless_fpl/build_release_cards.py` | builds the six release cards (format patch list + rasta + shutter-angle fix + CINE gate + lossless) |
+| `lossless_fpl/build_release_cards.py` | builds the seven release cards (format patch list + rasta + shutter-angle fix + CINE gate + lossless) |
 | `lossless_fpl/og*_bitLL_dsqz10p*.txt` | per-format patch lists (sensor windows, rasters, 48/50p, display hook, menu labels) |
 | `lossless_fpl/build_wide_formats.py`, `og78_hfps_bitLL.txt` | generates the 16:9 / 21:9 lists (`og169_*`, `og219_*`) from the Open Gate list |
 | `lossless_fpl/rasta_colors_only.txt`, `bitLL_csv.txt`, `bitLL10_csv.txt` | menu colours and the Bit Depth menu labels (`12 bit LL` / `10 bit LL`) |
 | `lossless_fpl/dsqz_fpl.S`, `hfps_wrapper.S` | correct-aspect display hook and 48/50p wrapper |
-| `lossless_fpl/add_anglefix.py`, `add_cinegate.py`, `build_dsqz_patch.py`, `build_wkw_patch.py`, `set_label.py` | patch-list stages |
+| `lossless_fpl/add_anglefix.py`, `add_cinegate.py`, `build_dsqz_patch.py`, `set_label.py` | patch-list stages |
+| `lossless_fpl/build_wkw_patch.py`, `set_fps_labels.py` | Wong Kar-wai style step-print (card 07): 25p → 8 fps, 29.97p → 6 fps with matching shutter angle, Frame Rate menu labels `WKW8` / `WKW6` |
 | `lossless_fpl/retarget.py`, `ADDR_MAP_fp502_to_fpL302.json` | rewrote fp 5.02 addresses in `src/` to fp L 3.02 |
 | `fpSup_ref/` | the three unmodified build helpers from fpSup (`build_card.py`, `armasm.py`, `elf_text.py`) at fpSup commit `eda5b21`, in fpSup's own folder layout, with fpSup's `LICENSE` and `NOTICE` |
 
@@ -47,6 +48,7 @@ The output is byte-identical to `../cards/` (checked before release):
 | `04_6x5_2.5K_48_50p` | `42697e2cda57d4cb` |
 | `05_16x9_3K_48_50p` | `3c3b64c92b978bd1` |
 | `06_21x9_3K_48_50p` | `d44346edd6c15305` |
+| `07_OG3.2K_WKW_step_print` | `b8a59a44dba5eecb` |
 
 ## Modifications to fpLossless (GPL-3.0 §5a)
 

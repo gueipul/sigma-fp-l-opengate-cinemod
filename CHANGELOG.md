@@ -7,9 +7,10 @@
 ### Added
 - **Lossless CinemaDNG:** `12 bit LL` and `10 bit LL` in the Bit Depth menu, on all formats. Bit-exact LJ92 compression with the camera's own engine; files are roughly 35–50 % smaller (scene dependent). Plays back in camera and opens in DaVinci Resolve.
 - **New formats 16:9 3K** (`3152 × 1772`) and **21:9 3K** (`3152 × 1350`): full sensor width, height cut, 24 – 50p, letterbox bars on LCD and HDMI (cards 05 and 06).
+- **Wong Kar-wai style step-print** (card 07, `07_OG3.2K_WKW_step_print`): Open Gate 3.2K, 12/10 bit LL, Frame Rate `WKW8` = 8 fps and `WKW6` = 6 fps from the sensor (24p stays normal), shutter angle follows the real frame rate. In Resolve set the clips to 8 / 6 fps (Clip Attributes) on a 24p timeline.
 - 12-bit 24/25p on an SD card (tested with 6:5 2.5K).
 - Longer 48/50p takes on an SSD: 10 bit LL in every format; 12 bit LL on 1:1 2K.
-- Full source in `source/` (rebuilds the six cards byte for byte).
+- Full source in `source/` (rebuilds the seven cards byte for byte).
 
 ### Changed
 - **License: GPL-3.0** (was MIT), because `FPX.BIN` now contains a modified port of bei's fpLossless (fpSup, GPL-3.0), used with bei's permission. See `NOTICE`.
