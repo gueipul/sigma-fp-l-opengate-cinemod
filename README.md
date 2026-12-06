@@ -4,7 +4,7 @@
 
   <h1>TIPSYTIGER FPL CineMod</h1>
 
-  <p><b><i>Cinema Firmware Modification for SIGMA fp L</i></b></p>
+  <p><b><i>Cinema Firmware Modification for SIGMA fp L</i></b><br />by <b>Gueipul</b></p>
 
   <p>
     <img src="https://img.shields.io/badge/version-v4.0-e62222?style=flat-square" alt="version v4.0" />
@@ -176,7 +176,7 @@ To build the six cards yourself you need Python 3.10+, clang with the ARM target
 
 ## 🙏 Credits, Tools, & References
 
-Research and hardware testing by **Gueipul**.
+Created by **Gueipul**: research, development and hardware testing.
 
 * **bei ([ijigen](https://github.com/ijigen))**, creator of **[fpSup](https://github.com/ijigen/fpSup)** — the SIGMA fp Enhancement Project. The `AutoRun` method, the open gate canvas layout, the playback profile findings and the menu-resource approach used here all build on bei's research for the SIGMA fp. **The lossless recording in v4.0 is a modified port of bei's fpLossless (GPL-3.0), released with bei's permission.**
 * **Jose Antonio Hurtado ([jahurtado](https://github.com/jahurtado) · El Cacharrista, [elcacharrista.com](https://elcacharrista.com))** — the correct-aspect display is an own implementation for the fp L, **based on the method of Jose's Desqueeze** for the SIGMA fp. Used with permission.
