@@ -15,7 +15,7 @@
   </p>
 
   <p>
-    <b>Open Gate 3:2</b> &nbsp;·&nbsp; <b>1:1</b> &nbsp;·&nbsp; <b>4:3</b> &nbsp;·&nbsp; <b>6:5</b> &nbsp;·&nbsp; <b>16:9 3K</b> &nbsp;·&nbsp; <b>21:9 3K</b> &nbsp;·&nbsp; <b>48 / 50p</b> &nbsp;·&nbsp; <b>12 / 10-bit lossless</b> &nbsp;·&nbsp; <b>Wong Kar-wai Style Step-Print</b><br />
+    <b>Wong Kar-wai Style Step-Print</b> &nbsp;·&nbsp; <b>Open Gate 3:2</b> &nbsp;·&nbsp; <b>1:1</b> &nbsp;·&nbsp; <b>4:3</b> &nbsp;·&nbsp; <b>6:5</b> &nbsp;·&nbsp; <b>16:9 3K</b> &nbsp;·&nbsp; <b>21:9 3K</b> &nbsp;·&nbsp; <b>48 / 50p</b> &nbsp;·&nbsp; <b>12 / 10-bit lossless</b><br />
     Correct-aspect live view, in-camera playback &amp; HDMI &nbsp;·&nbsp; Ready in ~15 s
   </p>
 
@@ -49,11 +49,11 @@
 
 This project brings open gate and a few cinema extras to the **SIGMA fp L**. bei's fpSup was made for the SIGMA fp (firmware 5.02), and the fp L runs different firmware, so the addresses, sensor modes and display paths were looked up again on fp L 3.02 and tried out step by step on the camera. What's in it:
 
+* 🎞️ A **Wong Kar-wai Style Step-Print** card: 8 and 6 fps straight from the sensor, with the shutter angle following along.
 * 🔍 Mapping the fp L 3.02 firmware (memory, sensor mode 204, recording and playback profiles, display layers) through RAM dumps and a lot of test shooting.
 * ⚡ A small loader started from `AutoRun.txt` that reads one `FPX.BIN`, so the card is ready in about 15 seconds.
 * 🎞️ The recording formats: Open Gate 3.2K 3:2, 1:1 2K, 4:3 2.8K, 6:5 2.5K, 16:9 3K and 21:9 3K, plus 48/50p.
 * 🖥️ A correct-aspect view for live view, playback and HDMI, following Jose Hurtado's Desqueeze method.
-* 🎞️ A **Wong Kar-wai Style Step-Print** card: 8 and 6 fps straight from the sensor, with the shutter angle following along.
 * 🎚️ Shutter-angle fix, menu labels and a rasta colour theme.
 * 📦 bei's fpLossless brought over to the fp L and connected to every format, with `10 bit LL` added.
 
@@ -63,10 +63,10 @@ Big thanks to **bei** and **Jose**: without their work on the SIGMA fp, none of 
 
 ## 🆕 What's New in v4.0
 
+* ✅ **Wong Kar-wai Style Step-Print** (card 07, by Gueipul): Open Gate 3.2K at **8 fps** and **6 fps** straight from the sensor, with long shutter for smeared, stuttering motion. The Frame Rate menu shows **WKW8** and **WKW6** (see *Wong Kar-wai Style Step-Print*).
 * ✅ **Lossless CinemaDNG:** **12 bit LL** and **10 bit LL** in the Bit Depth menu. Bit-exact lossless (LJ92) compression, roughly **35–50 % smaller** than uncompressed (depends on the scene): 12-bit 24/25p fits on an SD card (tested with 6:5), and 48/50p takes run much longer on an SSD (see *Data Rates*).
 * ✅ **Format display in CINE only:** the correct-aspect display hook is active in CINE mode only. With card 01 (Open Gate 3:2) the STILL mode live view is stock again; for cards 02–06 see the note under *Which Card?*.
 * ✅ **Two new wide formats: 16:9 3K** (`3152 × 1772`) and **21:9 3K** (`3152 × 1350`), full sensor width, 24 – 50p, with letterbox bars on the LCD and HDMI (standby, REC and playback).
-* ✅ **Wong Kar-wai Style Step-Print** (card 07, by Gueipul): Open Gate 3.2K at **8 fps** and **6 fps** straight from the sensor, with long shutter for smeared, stuttering motion. The Frame Rate menu shows **WKW8** and **WKW6** (see *Wong Kar-wai Style Step-Print*).
 * ✅ Lossless clips play back in camera and open in DaVinci Resolve like normal CinemaDNG.
 * Lossless is a modified port of **fpLossless** by **bei** (fpSup), released with bei's permission. Because of that, v4.0 is licensed under **GPL-3.0** and the full source is in [`source/`](source/).
 
