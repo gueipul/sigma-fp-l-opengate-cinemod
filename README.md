@@ -40,16 +40,18 @@
 
 ---
 
-## 🐯 What Gueipul Built for the fp L
+## 🐯 About This Project
 
-bei's fpSup is for the **SIGMA fp** (firmware 5.02). Nothing from it runs on the **fp L** as is: every address, sensor mode and display path had to be found again on fp L firmware 3.02. This project is that work:
+This project brings open gate and a few cinema extras to the **SIGMA fp L**. bei's fpSup was made for the SIGMA fp (firmware 5.02), and the fp L runs different firmware, so the addresses, sensor modes and display paths were looked up again on fp L 3.02 and tried out step by step on the camera. What's in it:
 
-* 🔍 **fp L 3.02 reverse engineering:** memory addresses, sensor mode 204, recording and playback profiles, display layers, found with RAM dumps and tests on the camera.
-* ⚡ **Loader + `FPX.BIN`:** a small loader started from `AutoRun.txt` applies one patch file, so the camera is ready in ~15 s (v2.1: ~700 `mem set` lines, ~45 s).
-* 🎞️ **All recording formats:** Open Gate 3.2K 3:2, 1:1 2K, 4:3 2.8K, 6:5 2.5K, 16:9 3K, 21:9 3K (sensor windows, rasters, resizer), plus **48/50p** timing.
-* 🖥️ **Correct-aspect display:** own implementation for the fp L (based on Jose Hurtado's Desqueeze method) for live view, in-camera playback and HDMI, with standby letterbox for 16:9 / 21:9 and a CINE-only gate.
-* 🎚️ **Shutter-angle fix**, **Resolution menu labels** and the **rasta menu theme**.
-* 📦 **Lossless on the fp L:** port of bei's fpLossless to fp L 3.02, integrated with the loader and every format, `10 bit LL` added next to `12 bit LL`, tested on the camera.
+* 🔍 Mapping the fp L 3.02 firmware (memory, sensor mode 204, recording and playback profiles, display layers) through RAM dumps and a lot of test shooting.
+* ⚡ A small loader started from `AutoRun.txt` that reads one `FPX.BIN`, so the card is ready in about 15 seconds.
+* 🎞️ The recording formats: Open Gate 3.2K 3:2, 1:1 2K, 4:3 2.8K, 6:5 2.5K, 16:9 3K and 21:9 3K, plus 48/50p.
+* 🖥️ A correct-aspect view for live view, playback and HDMI, following Jose Hurtado's Desqueeze method.
+* 🎚️ Shutter-angle fix, menu labels and a rasta colour theme.
+* 📦 bei's fpLossless brought over to the fp L and connected to every format, with `10 bit LL` added.
+
+Big thanks to **bei** and **Jose**: without their work on the SIGMA fp, none of this would exist.
 
 ---
 
