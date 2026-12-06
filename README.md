@@ -109,7 +109,7 @@ Each folder in [`cards/`](cards/) is one complete card. Copy **both files** from
 
 Card **07** records full-frame Open Gate 3.2K at **8 fps** or **6 fps** straight from the sensor, with a long shutter: the smeared, stuttering motion of step-printed films like *Chungking Express* and *Fallen Angels*, right in the camera. Lossless, 12 or 10 bit. Made by **Gueipul**.
 
-<sub>A tribute to the step-printed look. Not affiliated with or endorsed by Wong Kar-wai or his films' rights holders.</sub>
+<sub>A tribute to Wong Kar-wai and his cinematographers <b>Christopher Doyle</b> (<i>Chungking Express</i>, <i>Fallen Angels</i>) and <b>Andrew Lau</b> (<i>Chungking Express</i>), and to the step-printed look of their films. Not affiliated with or endorsed by Wong Kar-wai, the cinematographers or the films' rights holders.</sub>
 
 * **Resolution:** `OG3.2K WongKarWai`.
 * **Frame Rate:** `24p` is normal 24 fps, **`WKW8`** records **8 fps**, **`WKW6`** records **6 fps**.
