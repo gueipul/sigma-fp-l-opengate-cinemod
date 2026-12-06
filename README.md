@@ -116,7 +116,9 @@ Card **07** records full-frame Open Gate 3.2K at **8 fps** or **6 fps** straight
 * **Resolution:** `OG3.2K WongKarWai`.
 * **Frame Rate:** `24p` is normal 24 fps, **`WKW8`** records **8 fps**, **`WKW6`** records **6 fps**.
 * **Shutter:** use **shutter angle** mode. The angle follows the real frame rate: 360° = 1/8 s at WKW8 and 1/6 s at WKW6, 180° = 1/16 and 1/12, 90° ≈ 1/32 and 1/24. Shutter speed mode does not go slower than about 1/30. Long shutters need ND in daylight.
-* **In DaVinci Resolve:** the DNG files still say 25 / 29.97 fps. Select the clips, **Clip Attributes → Video Frame Rate**: clips that read **25** → **8**, clips that read **29.97** → **6**. Put them on a **24p** timeline (each frame is held 3× at 8 fps and 4× at 6 fps); use retime **Nearest**.
+* **In DaVinci Resolve:** the DNG files still say 25 / 29.97 fps. Select the clips, **Clip Attributes → Video Frame Rate**: clips that read **25** → **8**, clips that read **29.97** → **6**. Use retime **Nearest**.
+  * **24p timeline (recommended):** every frame is held exactly 3× at 8 fps and 4× at 6 fps — an even step rhythm.
+  * **25p timeline (PAL):** works too; the hold alternates (mostly 3×, sometimes 4× at 8 fps), a slightly looser, more hand-printed rhythm.
 
 ---
 
