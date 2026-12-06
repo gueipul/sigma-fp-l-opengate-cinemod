@@ -22,6 +22,8 @@
   <h3>🎞️ NEW: <a href="#wkw-step-print">Wong Kar-wai Style Step-Print</a></h3>
   <p>Shoot <b>8 fps</b> and <b>6 fps</b> straight from the sensor, full-frame Open Gate, lossless —<br />
   smeared, stuttering step-printed motion <b>in camera</b>, no plugin needed.</p>
+  <p><sub>A tribute to Wong Kar-wai and his cinematographers <b>Christopher Doyle</b> (<i>Chungking Express</i>, <i>Fallen Angels</i>) and <b>Andrew Lau</b> (<i>Chungking Express</i>),<br />
+  and to the step-printed look of their films. Not affiliated with or endorsed by Wong Kar-wai, the cinematographers or the films' rights holders.</sub></p>
 
   <table>
     <tr>
