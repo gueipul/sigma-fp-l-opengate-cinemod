@@ -6,6 +6,8 @@
 
   <p><b><i>Cinema Firmware Modification for SIGMA fp L</i></b><br />by <b>Gueipul</b></p>
 
+  <h3><i>Less limitation. More possibilities.</i></h3>
+
   <p>
     <img src="https://img.shields.io/badge/version-v5.0-e62222?style=flat-square" alt="version v5.0" />
     <img src="https://img.shields.io/badge/SIGMA%20fp%20L-firmware%203.02-ffd700?style=flat-square" alt="SIGMA fp L firmware 3.02" />
