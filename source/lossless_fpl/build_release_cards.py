@@ -1,79 +1,61 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Gueipul
-"""Build the seven TIPSYTIGER FPL CineMod v4.0 cards (AutoRun.txt + FPX.BIN).
+"""Build the thirteen TIPSYTIGER FPL CineMod v5.0 cards (AutoRun.txt + FPX.BIN).
 
-    python3 build_release_cards.py OUTDIR
+    python3 build_release_cards.py OUTDIR [--only 01,05]
 
-For every card the format patch list goes through the same stages:
-    format list + rasta_colors_only.txt + bitLL10_csv.txt
-      -> add_anglefix.py   (shutter-angle fix for sensor mode 204)
-         [07 WKW: instead set_label.py "OG3.2K WongKarWai" + build_wkw_patch.py --fps 8 6 --nomfix,
-          i.e. 25p -> 8 fps and 29.97p -> 6 fps with matching shutter angle]
-      -> add_cinegate.py   (display hook acts in CINE mode only)
-      -> [21:9 only] drop the 7 frame-guide rescale sites (hook C) of the display hook:
-         on 21:9 they drew thin white marks at the left of the picture
-      -> [07 WKW only] set_fps_labels.py WKW8 WKW6  (Frame Rate menu rows 25p / 29.97p)
-      -> build_lossless_fpl.py --switch-on --clean --only12 --ll10 --bin FPX.BIN --og LIST
+Every card = its final format patch list (below) built with
+    build_lossless_fpl.py --switch-on --clean --only12 --ll10 --bin FPX.BIN --gyro --poff --og LIST
+  --only12 --ll10  Bit Depth menu: 8 bit / 10 bit LL / 12 bit LL (bei's fpLossless, ported)
+  --gyro           Gyroflow logging (.gcsv + .json next to the DNGs; bei's fpGyroSup, ported)
+  --poff           power-off restore (bei's loader-v2 rule): at power-off every firmware word the card
+                   changed is written back to stock, so the next power-on never freezes
+How each list was made (format list -> rasta colours -> Bit Depth labels -> menu label -> WKW slots ->
+33 fps slot -> Frame Rate rows -> CINE gate) is written at the top of the stage scripts:
+set_label.py, build_wkw_slot.py, build_wkw_4850.py, add_2398_slot.py, set_fps_rows.py, add_cinegate.py,
+build_dsqz_patch.py, build_wide_formats.py.
 Needs ../fpl_302_unpacked_c0000000.bin (SIGMA fp L 3.02 code image, not included; see ../README.md).
 """
-import sys, subprocess, pathlib, tempfile, struct, shutil
+import sys, subprocess, pathlib, tempfile, shutil
 
 HERE = pathlib.Path(__file__).resolve().parent
-BIN = 'FPX.BIN'
+FLAGS = ['--switch-on', '--clean', '--only12', '--ll10', '--bin', 'FPX.BIN', '--gyro', '--poff']
 
-# (release folder, format patch list, drop hook C, WKW step-print)
-CARDS = [('01_OG3.2K_3x2',             'og78_plus_bitLL_dsqz10p.txt',         False, False),
-         ('02_1x1_2K_48_50p',          'og87_hfps_bitLL_dsqz10p.txt',         False, False),
-         ('03_4x3_2.8K_48_50p',        'og99_hfps_bitLL_dsqz10p.txt',         False, False),
-         ('04_6x5_2.5K_48_50p',        'og100_hfps_bitLL_dsqz10p.txt',        False, False),
-         ('05_16x9_3K_48_50p',         'og169_hfps_bitLL_dsqz10p_label.txt',  False, False),
-         ('06_21x9_3K_48_50p',         'og219_hfps_bitLL_dsqz10p_label.txt',  True,  False),
-         ('07_OG3.2K_WKW_step_print',  'og78_plus_bitLL_dsqz10p.txt',         False, True)]
+CARDS = [
+    ('01_3x2_OG3.2K',                 'og78_hfps_bitLL_dsqz10p_rasta_wkw4850_cine_label_2398x33_rows_off789.txt'),
+    ('02_4x3_2.8K',                   'og99_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('03_1x1_2K',                     'og87_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('04_6x5_2.5K',                   'og100_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('05_16x9_3.2K',                  'og169_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('06_21x9_3.2K',                  'og219_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('07_2x1_3.2K',                   'og21_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('08_1.85x1_3.2K_DCP_flat',       'og185_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('09_2.39x1_3.2K_scope',          'og239_hfps_bitLL_dsqz10p_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('10_ANAMORPHIC_1.5x_3x2_OG3.2K', 'og78_hfps_bitLL_dsqz15w_rasta_wkw4850_cine_label_2398x33_rows_off789.txt'),
+    ('11_ANAMORPHIC_1.5x_4x3_2.8K',   'og99_hfps_bitLL_dsqz15w_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('12_ANAMORPHIC_1.5x_1x1_2K',     'og87_hfps_bitLL_dsqz15wp_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+    ('13_ANAMORPHIC_1.5x_6x5_2.5K',   'og100_hfps_bitLL_dsqz15w_label_rasta_wkw30_50_2398x33_rows_off789_cine.txt'),
+]
 
-
-def run(*a):
-    subprocess.run([sys.executable, *map(str, a)], cwd=HERE, check=True, capture_output=True)
+ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2 or sys.argv[1].startswith('--'):
         sys.exit(__doc__)
-    from build_dsqz_patch import SITES_C
     out = pathlib.Path(sys.argv[1]).resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    extra = (HERE / 'rasta_colors_only.txt').read_text() + (HERE / 'bitLL10_csv.txt').read_text()
-    with tempfile.TemporaryDirectory() as t:
-        t = pathlib.Path(t)
-        for name, lst, no_hook_c, wkw in CARDS:
-            src, af, cg = t / f'{name}.txt', t / f'{name}_af.txt', t / f'{name}_cg.txt'
-            src.write_text((HERE / lst).read_text().rstrip('\n') + '\n' + extra)
-            if wkw:
-                lab = t / f'{name}_lab.txt'
-                run('set_label.py', src, lab, 'OG3.2K WongKarWai')
-                run('build_wkw_patch.py', lab, af, '--fps', '8', '6', '--nomfix')
-            else:
-                run('add_anglefix.py', src, af)
-            run('add_cinegate.py', af, cg)
-            if wkw:
-                fl = t / f'{name}_fl.txt'
-                run('set_fps_labels.py', cg, fl, 'WKW8', 'WKW6')
-                cg = fl
-            if no_hook_c:
-                lines = cg.read_text().rstrip('\n').split('\n')
-                keep = [l for l in lines if not (l.startswith('mem set') and int(l.split()[2], 16) in SITES_C)]
-                assert len(lines) - len(keep) == len(SITES_C), name
-                cg.write_text('\n'.join(keep) + '\n')
-            dst = out / name
-            if dst.exists():
-                shutil.rmtree(dst)
-            run('build_lossless_fpl.py', dst, '--switch-on', '--clean', '--only12', '--ll10', '--bin', BIN, '--og', cg)
-            for f in ('layout.json', 'build.json'):
-                (dst / f).unlink(missing_ok=True)
-            d = (dst / BIN).read_bytes()
-            fix = d.find(struct.pack('<II', 0xC072FF08, 0xEAFFFF60)) >= 0
-            assert fix, f'{name}: shutter-angle / nominal-fps fix missing'
-            print(f'{name:24s} {len(d)} B')
+    for name, lst in CARDS:
+        if ONLY and name[:2] not in ONLY:
+            continue
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run([sys.executable, 'build_lossless_fpl.py', t, *FLAGS, '--og', lst],
+                           cwd=HERE, check=True, capture_output=True)
+            d = out / name
+            d.mkdir(parents=True, exist_ok=True)
+            for f in ('AutoRun.txt', 'FPX.BIN'):
+                shutil.copy(pathlib.Path(t) / f, d / f)
+        print(name)
 
 
 if __name__ == '__main__':

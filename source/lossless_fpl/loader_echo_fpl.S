@@ -1,5 +1,3 @@
-@ SPDX-License-Identifier: MIT
-@ Copyright (C) 2026 Gueipul
 @ fp L 3.02 loader, Bei-style: run once from the borrowed `echo` slot (0xC0BD2544).
 @ Reads BIN_PATH (VBIN) into a 64 KiB allocator buffer and calls its first section (stage2) with r0 = buffer.
 @ Diagnostics: MARK+0 step, +4 open rc, +8 buffer addr, +12 F_VOL result, +16 read rc, +20 vol used.
@@ -32,6 +30,21 @@
 .global boot
 boot:
     push {r4, r5, r6, r7, r8, r9, r10, lr}
+#ifdef WARMSKIP
+    @ 2026-12-08: switching the fp L off and on keeps RAM every second time (warm start): the patched code,
+    @ our cave and MARK survive, AutoRun runs again and a second load froze the buttons (v4.0 bug report,
+    @ reproduced; without SD the warm start keeps the mod and works). MARK == 6 = already loaded -> do nothing.
+    @ A cold start reloads the code image, MARK is 0 there.
+    LDA  r0, MARK
+    ldr  r1, [r0]
+    cmp  r1, #6
+    beq  fail
+#ifdef GYRO_PTR
+    LDA  r0, GYRO_PTR               @ cold start only (was an AutoRun line): 0 = gsup_launch asks the allocator
+    mov  r1, #0
+    str  r1, [r0]
+#endif
+#endif
     mov  r8, #0
     LDA  r10, MARK
     mov  r0, #1

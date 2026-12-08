@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
-# Copyright (C) 2026 Gueipul
 """Build Bei's fpLossless (card.S launcher + C, Loader-v2 style, run in place) for the SIGMA fp L 3.02.
 
     python3 build_lossless_fpl.py OUTDIR [--noarm] [--switch-on]
@@ -158,8 +156,33 @@ STAGE2_MERGE = r"""
 @ stage2 (merged card): apply a mem-set patch list in two phases (cave first, then the rest -- hooks go live
 @ only after the code they jump to is in memory), syncing caches after each, then run the lossless launcher.
 s2:
+#if POFF
+    push {r4, r5, r6, r7, r8, r9, r10, r11, ip, lr}
+    mov  r11, sp
+    bic  sp, sp, #7
+    @ 2026-12-08 power-off restore, ported from bei's loader v2 (fpSup HOOKS_AT_POWER_OFF.md / stage2.S lh_*):
+    @ the power switch is a WARM restart -- the patched image + cave survive, the heap (lossless block, gyro pool)
+    @ does not, so a hook left armed jumps into somebody else's memory on the next boot (the 2nd-power-on freeze).
+    @ JTAB = { firmware address, its STOCK word (from the 3.02 image, by the builder) }..., 0: every word outside
+    @ the cave this card changes + the lossless and gyro hook sites armed at run time. A callback registered with
+    @ XC_PowerOffMgr (both lists) writes JTAB back at power-off. The same table is written once here first, so
+    @ whatever a missed power-off left (frozen camera, battery pulled) is repaired before anything is placed.
+    adr  r4, tab1
+    movw r0, #:lower16:(TABBYTES)
+    movt r0, #:upper16:(TABBYTES)
+    add  r8, r4, r0                 @ r8 = JTAB
+    adr  r3, poff_setup                @ adr+blx: clang emits a relocation for a local bl
+    blx  r3
+    cmp  r0, #0
+    beq  99f                        @ no journal / no registration: place nothing, the camera stays stock
+    mov  r0, r8
+    adr  r3, jrestore                @ adr+blx: clang emits a relocation for a local bl
+    blx  r3                   @ repair: every journaled word back to stock now
+    adr  r4, tab1
+#else
     push {r4, r5, r6, lr}
     adr  r4, tab1
+#endif
     ldr  r5, n1
 1:  cmp  r5, #0
     beq  2f
@@ -190,6 +213,11 @@ s2:
     movw ip, #:lower16:0xC000EABC
     movt ip, #:upper16:0xC000EABC
     blx  ip
+#if POFF
+    movw r0, #:lower16:(JBYTES)
+    movt r0, #:upper16:(JBYTES)
+    add  r4, r4, r0                 @ skip JTAB
+#endif
     add  r4, r4, #7                 @ the launcher follows the tables, 8-aligned
     bic  r4, r4, #7
     blx  r4
@@ -201,11 +229,160 @@ s2:
     blx  r5
     mov  r0, r6
 #endif
+#if POFF
+99: mov  sp, r11
+    pop  {r4, r5, r6, r7, r8, r9, r10, r11, ip, pc}
+
+@ r0 = JTAB: write every {address, word} back, then make it visible to fetch. Same loop as unhook.
+jrestore:
+    push {r4, lr}
+    mov  r4, r0
+1:  ldr  r0, [r4], #4
+    cmp  r0, #0
+    beq  2f
+    ldr  r1, [r4], #4
+    str  r1, [r0]
+    b    1b
+2:  movw r3, #:lower16:0xC000E91C
+    movt r3, #:upper16:0xC000E91C
+    blx  r3
+    movw r3, #:lower16:0xC000EABC
+    movt r3, #:upper16:0xC000EABC
+    blx  r3
+    pop  {r4, pc}
+
+@ Block X (allocator, class 0 USER, never freed; still valid at power-off):
+@   X+0 X-8 (vtable: the manager calls [vtbl+0xC] = [X+4])   X+4 X+12 (routine)   X+8 JTAB copy
+@   X+12 unhook, copied   then the JTAB copy.   r8 = JTAB source. Returns r0 = 1 registered in both lists, else 0.
+poff_setup:
+    push {r4, r5, r6, r7, r8, lr}
+    sub  sp, sp, #16                @ allocator descriptor (8-aligned: 6 regs pushed + 16)
+    mov  r0, sp
+    mov  r1, #0
+    adr  r2, unhook
+    adr  r3, unhook_end
+    sub  r2, r3, r2                 @ routine bytes
+    movw r3, #:lower16:(12 + JBYTES)
+    movt r3, #:upper16:(12 + JBYTES)
+    add  r2, r2, r3                 @ + header + JTAB
+    mov  r3, #0
+    movw ip, #:lower16:0xC001D740   @ H_GET (desc, class, size, 0)
+    movt ip, #:upper16:0xC001D740
+    blx  ip
+    mov  r0, sp
+    movw ip, #:lower16:0xC001D7F0   @ H_ADDR (desc) -> address
+    movt ip, #:upper16:0xC001D7F0
+    blx  ip
+    add  sp, sp, #16
+    movs r4, r0
+    beq  8f
+    tst  r4, #3
+    bne  8f
+    sub  r1, r4, #8
+    str  r1, [r4]
+    add  r1, r4, #12
+    str  r1, [r4, #4]
+    adr  r0, unhook
+    adr  r2, unhook_end
+1:  ldr  r3, [r0], #4
+    str  r3, [r1], #4
+    cmp  r0, r2
+    blo  1b
+    str  r1, [r4, #8]               @ the JTAB copy follows the routine
+    mov  r0, r8
+    movw r2, #:lower16:(JBYTES)
+    movt r2, #:upper16:(JBYTES)
+2:  ldr  r3, [r0], #4
+    str  r3, [r1], #4
+    subs r2, r2, #4
+    bne  2b
+    movw r3, #:lower16:0xC000E91C
+    movt r3, #:upper16:0xC000E91C
+    blx  r3
+    movw r3, #:lower16:0xC000EABC
+    movt r3, #:upper16:0xC000EABC
+    blx  r3
+    movw r3, #:lower16:POFF_MGR
+    movt r3, #:upper16:POFF_MGR
+    blx  r3
+    cmp  r0, #0
+    beq  8f
+    mov  r1, r4
+    mov  r2, #0                     @ the ordinary list
+    movw r3, #:lower16:POFF_ADD
+    movt r3, #:upper16:POFF_ADD
+    blx  r3
+    cmp  r0, #0
+    beq  8f
+    movw r3, #:lower16:POFF_MGR
+    movt r3, #:upper16:POFF_MGR
+    blx  r3
+    cmp  r0, #0
+    beq  8f
+    mov  r1, r4
+    mov  r2, #1                     @ the forced list (the manager's fast path runs only this one)
+    movw r3, #:lower16:POFF_ADD
+    movt r3, #:upper16:POFF_ADD
+    blx  r3
+    cmp  r0, #0
+    beq  8f
+    movw r3, #:lower16:POFF_SEEN    @ diag: the block, for a later mem save
+    movt r3, #:upper16:POFF_SEEN
+    str  r4, [r3]
+    mov  r0, #1
+    pop  {r4, r5, r6, r7, r8, pc}
+8:  mov  r0, #0
+    pop  {r4, r5, r6, r7, r8, pc}
+
+@ The power-off routine, copied into X and run from there as vtbl[+0xC](X, reason), maybe twice (both lists):
+@ position-independent, no literal pool. Writes JTAB back, then cleans/invalidates the caches.
+unhook:
+    push {r4, r5, r6, lr}
+    mov  r6, sp
+    bic  sp, sp, #7
+    ldr  r4, [r0, #8]
+1:  ldr  r0, [r4], #4
+    cmp  r0, #0
+    beq  2f
+    ldr  r1, [r4], #4
+    str  r1, [r0]
+    b    1b
+2:  movw r3, #:lower16:0xC000E91C
+    movt r3, #:upper16:0xC000E91C
+    blx  r3
+    movw r3, #:lower16:0xC000EABC
+    movt r3, #:upper16:0xC000EABC
+    blx  r3
+    mov  sp, r6
     pop  {r4, r5, r6, pc}
+unhook_end:
+    .balign 4
+#else
+    pop  {r4, r5, r6, pc}
+#endif
 n1: .word N1
 n2: .word N2
 tab1:
 """
+
+# Power-off restore (bei's loader v2 rule: every firmware word a card changes is stock again at power-off).
+# fp L 3.02 addresses by sigmatch from fp 5.02 (0xC0023A98 / 0xC0024118, delta -0xE0, 24/24).
+POFF_MGR = 0xC00239B8           # () -> XC_PowerOffMgr
+POFF_ADD = 0xC0024038           # (mgr, obj, forced) -> 1 registered
+POFF_SEEN = 0xC072EFA8          # diag: the callback block once registered (loader MARK area +0x28)
+LL_SITES = [0xC03A35E0, 0xC038C208, 0xC0398FA0, 0xC03A56A8, 0xC05BD084, 0xC05BD080, 0xC05B9B64, 0xC05B9F8C,
+            0xC05BF070, 0xC05BEEF0, 0xC038BF20, 0xC037E110]     # src/lossless/native/card.S SITE_* (armed at run time)
+GYRO_SITES = [0xC0055948, 0xC03792D0, 0xC038C69C, 0xC0509730]   # gyro_fpl imu_stream_deploy.PRODUCERS sites
+
+def journal_list(rest, gyro):
+    """{address, stock word} for every word outside the cave the card changes + the run-time hook sites."""
+    fw = (HERE.parent / 'fpl_302_unpacked_c0000000.bin').read_bytes()
+    seen, out = set(), []
+    for a in [a for a, _ in rest] + LL_SITES + (GYRO_SITES if gyro else []):
+        if a in seen: continue
+        assert a % 4 == 0 and 0xC0000000 <= a < 0xC0000000 + len(fw) and not (0xC0720000 <= a < 0xC0730000), hex(a)
+        seen.add(a); out.append((a, struct.unpack_from('<I', fw, a - 0xC0000000)[0]))
+    return out
 
 def patch_list(path):
     import re
@@ -251,9 +428,19 @@ def main():
         facts['gyro'] = dict(blob=len(gyro), gyro_off=len(blob))
     if og or gyro:
         keep, cave, rest = patch_list(og) if og else ([], [], [])
-        code = asm_text(STAGE2_MERGE, [f'N1={len(cave)}', f'N2={len(rest)}', f'GYRO_OFF=0x{len(blob) if gyro else 0:X}'])
         tab = b''.join(struct.pack('<II', a, v) for a, v in cave + rest)
-        s2 = code + tab
+        poff = '--poff' in sys.argv     # 2026-12-08: bei's power-off restore (2nd power-on freeze fix)
+        assert not (poff and '--warmskip' in sys.argv), '--poff and --warmskip exclude each other'
+        defs = [f'N1={len(cave)}', f'N2={len(rest)}', f'GYRO_OFF=0x{len(blob) if gyro else 0:X}']
+        jtab = b''
+        if poff:
+            jl = journal_list(rest, bool(gyro))
+            jtab = b''.join(struct.pack('<II', a, v) for a, v in jl) + struct.pack('<II', 0, 0)
+            defs += ['POFF=1', f'TABBYTES=0x{len(tab):X}', f'JBYTES=0x{len(jtab):X}', f'POFF_MGR=0x{POFF_MGR:X}',
+                     f'POFF_ADD=0x{POFF_ADD:X}', f'POFF_SEEN=0x{POFF_SEEN:X}']
+            facts['poff'] = dict(entries=len(jl), jbytes=len(jtab), sites=len(LL_SITES) + (len(GYRO_SITES) if gyro else 0))
+        code = asm_text(STAGE2_MERGE, defs)
+        s2 = code + tab + jtab
         s2 += b'\0' * (-len(s2) % 8)
         if og: facts['og'] = dict(file=og, cave=len(cave), rest=len(rest), keep=keep)
     else:
@@ -274,11 +461,13 @@ def main():
     (out / BIN_NAME).write_bytes(vbin)
     # loader with bigger pool/read cap
     sys.path.insert(0, str(HERE))
-    ldr = loader_bytes()
+    warm = '--warmskip' in sys.argv     # 2026-12-08: skip the load on a warm start (2nd power-on freeze fix)
+    ldr = loader_bytes(warm, bool(gyro))
+    assert LOADER_BASE + len(ldr) <= GYRO_POOL_PTR, hex(LOADER_BASE + len(ldr))
     L = []
     for a in range(LOADER_MARK, 0xC072F000, 4): L.append(f'mem set 0x{a:08X} 0x00000000')
     L.append(f'mem set 0x{CAVE_BUMP_WORD:08X} 0x{CAVE_BLOCK:08X}')
-    if gyro: L.append(f'mem set 0x{GYRO_POOL_PTR:08X} 0x00000000')   # gsup_launch: 0 = ask the allocator
+    if gyro and not warm: L.append(f'mem set 0x{GYRO_POOL_PTR:08X} 0x00000000')   # with --warmskip the loader does it (cold start only)   # gsup_launch: 0 = ask the allocator
     if on: L.append(f'mem set 0x{SWITCH:08X} 0x53534F4C')
     for i in range(0, len(ldr), 4): L.append(f'mem set 0x{LOADER_BASE + i:08X} 0x{struct.unpack_from("<I", ldr, i)[0]:08X}')
     L += ['mem set 0xC0BD2544 0xC000E91C', 'echo', 'mem set 0xC0BD2544 0xC000EABC', 'echo',
@@ -333,11 +522,12 @@ def gyro_blob():
     b, _ = BB.launch('gcsv')
     return b + b'\0' * (-len(b) % 8)
 
-def loader_bytes():
+def loader_bytes(warm=False, gyro=False):
     src = (HERE / 'loader_echo_fpl.S').read_text()
     src = src.replace('.equ READLEN, 0x8000', f'.equ READLEN, 0x{READLEN:X}')
     src = src.replace('mov  r2, #0x10000', f'LDA  r2, 0x{POOL_BYTES:X}')
     defs = [f'MARK=0x{LOADER_MARK:X}', f'POOL_DESC=0x{POOL_DESC:X}', f'BIN_PATH="\\\\{BIN_NAME}"']
+    if warm: defs += ['WARMSKIP=1'] + ([f'GYRO_PTR=0x{GYRO_POOL_PTR:X}'] if gyro else [])
     return asm_text(src, defs)
 
 if __name__ == '__main__':

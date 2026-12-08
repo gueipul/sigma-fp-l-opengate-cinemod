@@ -1,5 +1,31 @@
 # Changelog
 
+## v5.0 — Gyroflow, anamorphic 1.5x, cinema formats, power-off fix
+
+**Install: copy `AutoRun.txt` + `FPX.BIN` from one folder in `cards/`.** Thirteen cards, all with 12/10 bit LL, gyro and the full frame-rate menu.
+
+### Added
+- **Gyro data for Gyroflow** on every card: a `.gcsv` + `.json` is written next to the DNGs of every clip (IMU at 2500 Hz). Port of bei's fpGyroSup.
+- **Anamorphic 1.5x cards** (10–13): Open Gate 3:2, 4:3, 1:1 and 6:5 with a desqueezed 1.5x preview on the LCD and HDMI (CINE mode).
+- **Cinema formats, full sensor width:** **2:1** (`3152 × 1576`), **1.85:1 DCP Flat** (`3152 × 1704`) and **2.39:1 Scope** (`3152 × 1318`) (cards 07–09).
+- **Frame Rate menu on every card:** `33 fps` (23.98 row, real 33 fps, no zoom), `24`, `25`, **WKW8** (8 fps step-print), **WKW6** (6 fps step-print) and `48 fps` slow motion. Open Gate cards (01, 10): `29.97` stays normal, WKW8 / WKW6 sit on the 48 / 50 rows, no 48 fps.
+- Full source in `source/` (rebuilds the thirteen cards byte for byte).
+
+### Fixed
+- **Freeze on the second power-on** (v4.0): the fp L power switch is a warm restart, and with a card in the slot the buttons could freeze after switching on again (battery pull needed). Now every firmware change is written back to stock at power-off (bei's power-off restore design, ported to the fp L). Tested with ~10 power cycles, with and without recording.
+
+### Changed
+- Every format card now carries the step-print rows (v4.0 had them on card 07 only); card 07 `OG3.2K_WKW_step_print` is replaced by card 01.
+- `50p` is replaced by WKW6 on every card; use `48 fps` for slow motion.
+- Card numbering changed (see the README table).
+
+### Known limitations
+- **48 fps:** use an SSD, or 10 bit LL on the SD. **4:3 2.8K (cards 02, 11) at 12 bit LL 48 fps stops by itself after ~7 s** (beyond the recorder's ~265 MB/s); use **10 bit LL** for 48 fps on 4:3 (30 s+ takes tested, every frame compressed).
+- Lossless at 48 fps: frames the engine cannot take in time are written uncompressed (still lossless quality).
+- STILL mode live view on cards 02–09 / 11–13 is squeezed and cropped (photos are full and correct), same as v4.0.
+- In Record Settings and the live view the rows still read 23.98 / 29.97 / 48 / 50; DNG frame-rate tags: 33 for `33 fps`, 29.97 / 48 / 50 for the WKW rows (set the clip to 8 / 6 fps in Resolve).
+- Do not use 59.94p or higher (hidden in the menu).
+
 ## v4.0 — Lossless CinemaDNG (12 bit LL / 10 bit LL)
 
 **Install: copy `AutoRun.txt` + `FPX.BIN` from one folder in `cards/`.** Bit Depth → `12 bit LL` or `10 bit LL`.

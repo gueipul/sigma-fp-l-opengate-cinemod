@@ -1,10 +1,11 @@
-# Source code — TIPSYTIGER FPL CineMod v4.0
+# Source code — TIPSYTIGER FPL CineMod v5.0
 
-This folder is the complete corresponding source for the seven cards in [`../cards/`](../cards/)
+This folder is the complete corresponding source for the thirteen cards in [`../cards/`](../cards/)
 (`AutoRun.txt` + `FPX.BIN`). Gueipul's own files are **MIT** ([`../LICENSE-MIT`](../LICENSE-MIT)).
 The cards are distributed under the **GNU General Public License v3.0** ([`../LICENSE`](../LICENSE)),
-because `FPX.BIN` contains a modified version of **fpLossless** from bei's
-**[fpSup](https://github.com/ijigen/fpSup)** (GPL-3.0); this folder is their complete source.
+because `FPX.BIN` contains modified versions of **fpLossless** and **fpGyroSup** from bei's
+**[fpSup](https://github.com/ijigen/fpSup)** (GPL-3.0), and follows bei's power-off restore design;
+this folder is their complete source.
 
 ## Layout
 
@@ -14,7 +15,11 @@ because `FPX.BIN` contains a modified version of **fpLossless** from bei's
 | `lossless_fpl/src/uishare/` | bei's shared UI helpers used by fpLossless (unmodified) |
 | `lossless_fpl/loader_echo_fpl.S` | SD loader started from `AutoRun.txt`; reads `FPX.BIN` and applies it |
 | `lossless_fpl/build_lossless_fpl.py` | builds `FPX.BIN` (fpLossless blob + stage 2 + patch tables) and `AutoRun.txt` |
-| `lossless_fpl/build_release_cards.py` | builds the seven release cards (format patch list + rasta + shutter-angle fix + CINE gate + lossless) |
+| `lossless_fpl/build_release_cards.py` | builds the thirteen release cards from their final patch lists (`--gyro --poff`) |
+| `lossless_fpl/og*_rows_off789*.txt` | the thirteen final per-card patch lists (format, display / desqueeze, menus, frame-rate slots) |
+| `lossless_fpl/build_wkw_slot.py`, `build_wkw_4850.py`, `add_2398_slot.py`, `set_fps_rows.py` | patch-list stages for v5.0: WKW8 / WKW6 slots, 33 fps on the 23.98 slot, Frame Rate menu rows |
+| `gyro_fpl/` | fpGyroSup (gcsv edition) by **bei**, **modified** for the SIGMA fp L 3.02: writes a Gyroflow `.gcsv` + `.json` next to every clip (see `gyro_fpl/README.md`) |
+| `fpSup_ref/fpSup/fp_usb_shell/putfile.py` | unmodified fpSup helper imported by the gyro build |
 | `lossless_fpl/og*_bitLL_dsqz10p*.txt` | per-format patch lists (sensor windows, rasters, 48/50p, display hook, menu labels) |
 | `lossless_fpl/build_wide_formats.py`, `og78_hfps_bitLL.txt` | generates the 16:9 / 21:9 lists (`og169_*`, `og219_*`) from the Open Gate list |
 | `lossless_fpl/rasta_colors_only.txt`, `bitLL_csv.txt`, `bitLL10_csv.txt` | menu colours and the Bit Depth menu labels (`12 bit LL` / `10 bit LL`) |
@@ -43,13 +48,19 @@ The output is byte-identical to `../cards/` (checked before release):
 
 | Card | `FPX.BIN` SHA-256 (first 16) |
 | :--- | :--- |
-| `01_OG3.2K_3x2` | `880463bd5b55f00b` |
-| `02_1x1_2K_48_50p` | `ae23b206d1588dc1` |
-| `03_4x3_2.8K_48_50p` | `2b5ca97fb8f5f83b` |
-| `04_6x5_2.5K_48_50p` | `42697e2cda57d4cb` |
-| `05_16x9_3K_48_50p` | `3c3b64c92b978bd1` |
-| `06_21x9_3K_48_50p` | `d44346edd6c15305` |
-| `07_OG3.2K_WKW_step_print` | `b8a59a44dba5eecb` |
+| `01_3x2_OG3.2K` | `69eb27e96120fe6f` |
+| `02_4x3_2.8K` | `9e1f57161952aea8` |
+| `03_1x1_2K` | `1e17439f0fc1898d` |
+| `04_6x5_2.5K` | `e569f40da1825a6a` |
+| `05_16x9_3.2K` | `30589e265cb3d5b7` |
+| `06_21x9_3.2K` | `e1e85bfeaeb804ee` |
+| `07_2x1_3.2K` | `2db0f94e23d642f3` |
+| `08_1.85x1_3.2K_DCP_flat` | `97ad5a88b2ea9bd7` |
+| `09_2.39x1_3.2K_scope` | `a6ec9a3da7a4c0b7` |
+| `10_ANAMORPHIC_1.5x_3x2_OG3.2K` | `eb033b46baff8a96` |
+| `11_ANAMORPHIC_1.5x_4x3_2.8K` | `f4e9feaf111946e1` |
+| `12_ANAMORPHIC_1.5x_1x1_2K` | `9a570c754d8ff969` |
+| `13_ANAMORPHIC_1.5x_6x5_2.5K` | `e375ac696c8c89fe` |
 
 ## Modifications to fpLossless (GPL-3.0 §5a)
 
@@ -64,13 +75,31 @@ Modified by Gueipul, November – December 2026:
   fields (`flush_site.h`, `flush_site.c`).
 * Runs from the TIPSYTIGER loader (`FPX.BIN`) together with the fp L format patches, instead of the fpSup card loader.
 
-The other files in `lossless_fpl/` are Gueipul's own work.
-The gyro (Gyroflow) port is **not** part of this release.
+## Modifications to fpGyroSup (GPL-3.0 §5a)
+
+`gyro_fpl/` holds bei's fpGyroSup (gcsv edition, from fpSup's `gyro/` folder), modified by Gueipul, December 2026:
+
+* All SIGMA fp 5.02 firmware addresses rewritten to SIGMA fp L 3.02 (`gyro_fpl/retarget_gyro.py` +
+  `ADDR_MAP_gyro_fp502_to_fpL302.json`, mapped by masked instruction signatures; IMU ring, mode hook and
+  writer tested on the camera: `.gcsv` + `.json` per clip, 2500 Hz).
+* `build_base_card.py`: path to fpSup's `fp_usb_shell` helpers and one fp L address.
+* Runs from the TIPSYTIGER loader together with fpLossless and the format patches (`build_lossless_fpl.py --gyro`).
+
+## Power-off restore (`--poff`)
+
+The fp L power switch is a warm restart: the patched firmware stays in memory but the heap (lossless block,
+gyro pool) is rebuilt, so without a restore the next power-on with a card inserted froze. Following bei's
+loader-v2 rule from fpSup (`HOOKS_AT_POWER_OFF.md`: every firmware word a card changes is back to stock at
+power-off), stage 2 of the loader registers a callback with the camera's power-off manager and writes every
+changed word (format patches + the 12 lossless and 4 gyro hook sites) back to stock at power-off.
+Own implementation for the fp L (`build_lossless_fpl.py`, `STAGE2_MERGE`, `#if POFF`), after bei's design, used with permission.
+
+The other files in `lossless_fpl/` and `gyro_fpl/retarget_gyro.py`, `gyro_fpl/build_gyro_fpl.py` are Gueipul's own work.
 
 ## License of this folder
 
 Gueipul's own files carry `SPDX-License-Identifier: MIT`: use them freely, just keep the copyright notice
-with Gueipul's name. bei's files in `lossless_fpl/src/` and
+with Gueipul's name. bei's files in `lossless_fpl/src/`, `gyro_fpl/` and
 `fpSup_ref/` keep bei's copyright and fpSup's supplemental terms (GPL-3.0 §7, see `fpSup_ref/NOTICE`):
 a modified version must use a name clearly different from "fpSup", and "fpSup" may not be used to promote it.
 The cards built from this folder (`FPX.BIN`, which links bei's GPL code) are GPL-3.0-or-later:

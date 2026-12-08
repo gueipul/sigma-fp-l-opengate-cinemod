@@ -14,8 +14,8 @@ https://github.com/gueipul/sigma-fp-l-opengate-cinemod is appreciated.
 
 == The cards (FPX.BIN) and the lossless part: GPL-3.0 ==
 
-FPX.BIN also contains bei's fpLossless, which is GPL-3.0. Because of that, the
-cards as a whole (AutoRun.txt + FPX.BIN) and the fpLossless code are distributed
+FPX.BIN also contains bei's fpLossless and fpGyroSup, which are GPL-3.0. Because
+of that, the cards as a whole (AutoRun.txt + FPX.BIN) and bei's code are distributed
 under the GNU General Public License v3.0 or later (LICENSE). If you share the
 cards or a modified FPX.BIN, share its source too (it is all in source/).
 This comes from bei's license, not from an extra condition by Gueipul.
@@ -27,9 +27,10 @@ PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 == Third-party work ==
 
-FPX.BIN contains a modified version of fpLossless from fpSup,
+FPX.BIN contains modified versions of fpLossless and fpGyroSup from fpSup,
 Copyright (C) 2026 bei (ijigen), https://github.com/ijigen/fpSup, GPL-3.0.
-Used and released with the author's permission. The modified sources and the
+Used and released with the author's permission. The power-off restore follows
+bei's loader-v2 design from fpSup (HOOKS_AT_POWER_OFF.md), also with permission. The modified sources and the
 list of modifications are in source/ (see source/README.md).
 
 fpSup's supplemental terms (GPL-3.0 section 7) apply to that part and are kept
