@@ -280,6 +280,11 @@ If this is useful to you, or you want to support ongoing work:
 
 👉 **Support via Ko-fi:** <a href="https://ko-fi.com/gueipul">ko-fi.com/gueipul</a>
 
+**In development for the SIGMA fp L:**
+* 🎥 **Super 35 mode — Alexa Mini look:** UHD from an S35-size area of the sensor (Crop Zoom 1.24x), normal and anamorphic 1.5x
+* 🎞️ **S35 Open Gate 3.8K:** Alexa-style open gate on a Super 35 area, for S35 anamorphic lenses
+* 📷 **STILL mode live view fix:** normal photo live view on every card
+
 ---
 
 ## 📄 License
